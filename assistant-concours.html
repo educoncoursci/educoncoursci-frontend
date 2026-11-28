@@ -188,7 +188,7 @@
         if (!message) return;
 
         const messagesDiv = document.getElementById("chat-messages");
-        messagesDiv.innerHTML += `<div class="chat-message chat-message--user">${message}</div>`;
+        messagesDiv.innerHTML += `<div class="chat-message chat-message--user">${echapperHtml(message)}</div>`;
         input.value = "";
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
 
