@@ -540,3 +540,7 @@ html.menu-ouvert, html.menu-ouvert body { overflow: hidden; }
   .navbar__groupe .navbar__compte-btn { padding: 6px 4px; gap: 2px; }
 }
 @media (min-width: 1001px) { .navbar--membre .navbar__logo { margin-right: 14px; } }
+
+/* Nom du site dans la barre : police plus soignée, taille légèrement réduite */
+.navbar__logo-texte { font-family: "Plus Jakarta Sans", var(--font-titre), "Public Sans", Arial, sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -.01em; }
+body.ac-accueil .navbar__logo-texte { font-size: .95rem; }
