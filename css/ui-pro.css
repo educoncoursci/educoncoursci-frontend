@@ -390,7 +390,7 @@
 @media (hover: hover) { .rg__item:hover { background: #e8f5ed; } .rg__ouvrir:hover { background: #e1ece5; } }
 
 /* Écrans moyens et téléphones : une loupe qui ouvre une barre pleine largeur */
-@media (max-width: 1199px) {
+@media (max-width: 1499px) {
   .rg__ouvrir { display: inline-flex; }
   .rg__form { display: none; }
   .rg--ouvert .rg__form { display: flex; position: fixed; inset: 0 0 auto 0; height: var(--navbar-h); padding: 0 12px; background: #fff; box-shadow: 0 1px 0 #d7e2db; z-index: 1300; align-items: center; gap: 8px; }
@@ -539,3 +539,8 @@ html.menu-ouvert, html.menu-ouvert body { overflow: hidden; }
   .navbar__groupe .navbar__compte-btn .navbar__groupe-fleche { display: none; }
   .navbar__groupe .navbar__compte-btn { padding: 6px 4px; gap: 2px; }
 }
+/* Barre connectée : même présentation que la barre visiteur (logo + slogan) quand la place le permet */
+@media (min-width: 1250px) {
+  .navbar--membre .navbar__slogan { display: block; }
+}
+@media (min-width: 1001px) { .navbar--membre .navbar__logo { margin-right: 14px; } }
