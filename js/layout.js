@@ -216,7 +216,7 @@ function construireHeaderMembre() {
       <div class="navbar__inner">
         <a href="/dashboard/index.html" class="navbar__logo">
           <div class="navbar__logo-icon"><img src="/assets/logo-icon.png" alt="ProInsertion CI" /></div>
-          <span class="navbar__logo-bloc"><span class="navbar__logo-texte">Pro<span>Insertion</span> <span class="navbar__ci">CI</span></span><small class="navbar__slogan">Votre réussite, notre priorité</small></span>
+          <span class="navbar__logo-texte">Pro<span>Insertion</span> <span class="navbar__ci">CI</span></span>
         </a>
         <ul class="navbar__links">
           ${principaux.map(([h, l]) => `<li>${lienMembre(h, l, "", false)}</li>`).join("")}
