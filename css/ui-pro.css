@@ -495,3 +495,47 @@ html.menu-ouvert, html.menu-ouvert body { overflow: hidden; }
 .navbar__mobile--visiteur { text-align: center; padding-top: 22px; padding-bottom: 22px; }
 .navbar__mobile-titre { margin: 0 0 4px; font-weight: 800; font-size: 1.05rem; color: var(--vert-fonce, #0b5d3b); }
 .navbar__mobile-texte { margin: 0 0 14px; font-size: .9rem; color: #5b6b63; line-height: 1.4; }
+
+/* ── Barre de navigation (ordinateur) : libellés sur une seule ligne ──
+   Les titres ne passent plus sur deux lignes ; le champ de recherche se réduit
+   en premier quand la place manque, puis le nom du compte. */
+@media (min-width: 769px) {
+  .navbar__logo, .navbar__logo-texte, .navbar__link, .navbar__groupe-btn { white-space: nowrap; flex-shrink: 0; }
+  .navbar__links { flex-wrap: nowrap; }
+  .navbar__actions { flex-shrink: 1; min-width: 0; }
+  .rg { min-width: 0; flex-shrink: 0; }
+  .rg__champ { width: clamp(100px, 9.5vw, 250px); }
+  .rg__champ:focus { width: clamp(180px, 22vw, 330px); }
+  .navbar__compte-btn { max-width: 190px; min-width: 0; }
+  .navbar__compte-btn > * { white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .navbar__link, .navbar__groupe-btn { padding: 8px 7px; font-size: .82rem; }
+  .navbar__logo { font-size: 1.1rem; gap: 7px; }
+  .navbar__logo-icon { width: 36px; height: 36px; }
+}
+@media (min-width: 769px) and (max-width: 1000px) {
+  .navbar__logo-texte { display: none; }
+  .navbar__link, .navbar__groupe-btn { padding: 8px 5px; font-size: .8rem; }
+  .navbar__inner { padding: 0 10px; }
+}
+@media (min-width: 769px) and (max-width: 880px) {
+  .navbar__groupe .navbar__compte-btn { font-size: 0; gap: 4px; padding: 6px 8px; }
+  .navbar__groupe .navbar__compte-btn .navbar__avatar { font-size: 1rem; }
+  .navbar__groupe .navbar__compte-btn > :not(.navbar__avatar):not(svg) { font-size: .72rem; }
+}
+@media (min-width: 769px) and (max-width: 810px) {
+  .navbar__link, .navbar__groupe-btn { padding: 8px 3px; font-size: .76rem; }
+  .navbar__logo-icon { width: 32px; height: 32px; }
+  .navbar__groupe .navbar__compte-btn { padding: 6px 5px; }
+}
+@media (min-width: 769px) and (max-width: 795px) {
+  .navbar__link, .navbar__groupe-btn { padding: 8px 2px; }
+  .rg { margin-right: 2px; }
+  .navbar__inner { padding: 0 6px; }
+  .navbar__actions { gap: 2px; }
+}
+@media (min-width: 769px) and (max-width: 795px) {
+  .navbar__groupe .navbar__compte-btn .navbar__groupe-fleche { display: none; }
+  .navbar__groupe .navbar__compte-btn { padding: 6px 4px; gap: 2px; }
+}

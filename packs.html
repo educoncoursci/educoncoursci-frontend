@@ -273,7 +273,7 @@
             <div class="doc-pack__tete svc-doc__tete"><span>${esc(d.nom)}</span>
               ${valide && d.type === "entretien-simulation" ? "" : valide ? `<button class="btn btn--primaire btn--sm" data-dl="${d.id}" data-type="${esc(d.type)}">Télécharger (PDF)</button>` : `<span style="color:var(--gris-texte);font-weight:500;">Aperçu</span>`}</div>
             <div class="doc-pack__corps svc-doc__corps">${valide && d.type === "entretien-simulation"
-              ? `Ta simulation est débloquée. <a class="btn btn--primaire btn--sm" href="/simulation-entretien.html?id=${Number(d.id)}">Passer la simulation</a>`
+              ? `Votre simulation est débloquée. <a class="btn btn--primaire btn--sm" href="/simulation-entretien.html?id=${Number(d.id)}">Passer la simulation</a>`
               : esc(valide ? d.contenu : d.apercu?.visible)}${valide ? "" : `<div class="doc-pack__flou svc-doc__flou">${esc(d.apercu?.flou)}</div>`}</div>
           </div>`).join("");
         document.querySelectorAll("[data-dl]").forEach((b) => (b.onclick = async () => {
