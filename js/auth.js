@@ -247,7 +247,6 @@ htmlDesktop = `<div class="navbar__groupe navbar__groupe--compte">
 // avec le reste du menu mobile.
 htmlMobile = `<div style="padding:8px 12px;font-weight:700;font-size:0.9rem;">👤 ${echapperHtml(prenom)} ${badgePremium}</div>
   <a href="/dashboard/index.html" class="btn btn--outline-vert btn--sm w-full">🏠 Tableau de bord</a>
-  ${estAdmin() ? '<a href="/admin/index.html" class="btn btn--bleu btn--sm w-full mt-1">⚙️ Administration</a>' : ""}
   <button onclick="deconnecter()" class="btn btn--gris btn--sm w-full mt-1">🚪 Déconnexion</button>`;
 } else {
 htmlDesktop = htmlMobile = `<a href="/auth/login.html"    class="btn btn--outline-vert btn--sm">Connexion</a> <a href="/auth/register.html" class="btn btn--primaire btn--sm">Inscription gratuite</a>`;
@@ -265,7 +264,38 @@ if (zoneMobile)  zoneMobile.innerHTML  = htmlMobile;
 // exposé par main.js justement pour ce cas.
 if (window.reattacherMenusNavbar) window.reattacherMenusNavbar();
 
+ajouterLiensAdmin();
 mettreAJourHeroAccueil(user);
+}
+
+// ── Accès à l'administration pour le compte administrateur ──
+//    Ajouté EN TÊTE des deux menus de navigation mobiles (menu des pages publiques et menu latéral de
+//    l'espace membre), pour être visible sans défiler. Le rôle vient du serveur (rafraîchi à chaque
+//    chargement) et le serveur revérifie de toute façon chaque action d'administration.
+function ajouterLiensAdmin() {
+  const admin = estAdmin();
+  document.querySelectorAll("[data-lien-admin]").forEach((n) => { if (!admin) n.remove(); });
+  if (!admin) return;
+  const menu = document.getElementById("menu-mobile");
+  if (menu && !menu.querySelector("[data-lien-admin]")) {
+    const a = document.createElement("a");
+    a.href = "/admin/index.html";
+    a.className = "btn btn--bleu btn--sm w-full";
+    a.setAttribute("data-lien-admin", "");
+    a.style.marginBottom = "10px";
+    a.textContent = "⚙️ Administration";
+    menu.insertBefore(a, menu.firstChild);
+  }
+  const nav = document.querySelector(".sidebar__nav");
+  if (nav && !nav.querySelector("[data-lien-admin]")) {
+    const a = document.createElement("a");
+    a.href = "/admin/index.html";
+    a.className = "sidebar__lien";
+    a.setAttribute("data-lien-admin", "");
+    a.innerHTML = '<span class="sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Administration';
+    nav.insertBefore(a, nav.firstChild);
+    if (window.initIcones) window.initIcones(a);
+  }
 }
 
 // ── Boutons d'accueil ("Créer mon compte gratuit" / "Voir les

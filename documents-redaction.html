@@ -159,13 +159,11 @@
         const def = definitions[id];
         const produit = produits.find((p) => p.id === id);
         document.getElementById("titre-formulaire").textContent = "Renseignez les informations — " + (produit?.nom || def.titre);
-        const s = window.Auth.getSession() || {};
-        const pre = { nom: s.nom, email: s.email };
         document.getElementById("champs-formulaire").innerHTML = def.champs.map((c) => {
           const attrs = `id="f-${esc(c.id)}" class="form-${c.type === "textarea" ? "textarea" : "input"}" placeholder="${esc(c.placeholder || "")}"`;
           const champ = c.type === "textarea"
             ? `<textarea ${attrs} rows="4"></textarea>`
-            : `<input ${attrs} type="text" value="${esc(pre[c.id] || "")}" />`;
+            : `<input ${attrs} type="text" />`;
           return `<div class="form-groupe ${c.type === "textarea" ? "pleine" : ""}"><label class="form-label">${esc(c.label)}${c.requis ? " <span>*</span>" : ""}</label>${champ}</div>`;
         }).join("");
         document.getElementById("zone-formulaire").classList.remove("hidden");

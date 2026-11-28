@@ -67,13 +67,13 @@
 
           <div class="titre-section svc-sous-titre">Votre profil</div>
           <div class="grille-2 svc-grille-2">
-            <div class="form-groupe"><label class="form-label">Nom complet <span>*</span></label><input id="p-nom" class="form-input" /></div>
-            <div class="form-groupe"><label class="form-label">Poste recherché <span>*</span></label><input id="p-poste" class="form-input" /></div>
-            <div class="form-groupe"><label class="form-label">E-mail</label><input id="p-email" class="form-input" /></div>
-            <div class="form-groupe"><label class="form-label">Téléphone</label><input id="p-tel" class="form-input" /></div>
-            <div class="form-groupe"><label class="form-label">Ville</label><input id="p-ville" class="form-input" placeholder="Abidjan" /></div>
+            <div class="form-groupe"><label class="form-label">Nom complet <span>*</span></label><input id="p-nom" class="form-input" placeholder="Entrez votre nom et votre prénom." /></div>
+            <div class="form-groupe"><label class="form-label">Poste recherché <span>*</span></label><input id="p-poste" class="form-input" placeholder="Exemple : Assistant administratif." /></div>
+            <div class="form-groupe"><label class="form-label">E-mail</label><input id="p-email" class="form-input" placeholder="Exemple : nom@gmail.com." /></div>
+            <div class="form-groupe"><label class="form-label">Téléphone</label><input id="p-tel" class="form-input" placeholder="Exemple : 07 XX XX XX XX." /></div>
+            <div class="form-groupe"><label class="form-label">Ville</label><input id="p-ville" class="form-input" placeholder="Entrez votre ville de résidence." /></div>
             <div class="form-groupe"><label class="form-label">Pays</label><input id="p-pays" class="form-input" placeholder="Côte d'Ivoire" /></div>
-            <div class="form-groupe pleine"><label class="form-label">Profil (quelques lignes sur vous)</label><textarea id="p-profil" class="form-textarea" rows="3"></textarea></div>
+            <div class="form-groupe pleine"><label class="form-label">Profil (quelques lignes sur vous)</label><textarea id="p-profil" class="form-textarea" placeholder="Présentez brièvement votre parcours professionnel." rows="3"></textarea></div>
           </div>
 
           <div id="bloc-cv">
@@ -87,9 +87,9 @@
 
           <div class="titre-section svc-sous-titre">Compétences, langues, loisirs</div>
           <div class="grille-2 svc-grille-2">
-            <div class="form-groupe pleine"><label class="form-label">Compétences (séparées par des virgules)</label><textarea id="p-competences" class="form-textarea" rows="2"></textarea></div>
-            <div class="form-groupe"><label class="form-label">Langues</label><input id="p-langues" class="form-input" /></div>
-            <div class="form-groupe"><label class="form-label">Loisirs</label><input id="p-loisirs" class="form-input" /></div>
+            <div class="form-groupe pleine"><label class="form-label">Compétences (séparées par des virgules)</label><textarea id="p-competences" class="form-textarea" placeholder="Exemple : Communication, gestion administrative, travail en équipe." rows="2"></textarea></div>
+            <div class="form-groupe"><label class="form-label">Langues</label><input id="p-langues" class="form-input" placeholder="Indiquez les langues que vous maîtrisez." /></div>
+            <div class="form-groupe"><label class="form-label">Loisirs</label><input id="p-loisirs" class="form-input" placeholder="Indiquez vos centres d'intérêt." /></div>
           </div>
 
           </div>
@@ -97,21 +97,21 @@
           <div id="bloc-entretien" class="hidden">
             <div class="titre-section svc-sous-titre">Pour votre entretien</div>
             <div class="grille-2 svc-grille-2">
-              <div class="form-groupe pleine"><label class="form-label">Organisation (facultatif)</label><input id="p-org2" class="form-input" /></div>
-              <div class="form-groupe pleine"><label class="form-label">Ce qui vous inquiète pour cet entretien (facultatif)</label><textarea id="p-inq" class="form-textarea" rows="2"></textarea></div>
+              <div class="form-groupe pleine"><label class="form-label">Organisation (facultatif)</label><input id="p-org2" class="form-input" placeholder="Nom de l'entreprise ou de l'organisation visée." /></div>
+              <div class="form-groupe pleine"><label class="form-label">Ce qui vous inquiète pour cet entretien (facultatif)</label><textarea id="p-inq" class="form-textarea" placeholder="Décrivez ce qui vous préoccupe avant cet entretien." rows="2"></textarea></div>
             </div>
           </div>
 
           <div id="bloc-lettre">
             <div class="titre-section svc-sous-titre">Pour la lettre de motivation</div>
             <div class="grille-2 svc-grille-2">
-              <div class="form-groupe"><label class="form-label">Organisation visée <span>*</span></label><input id="p-org" class="form-input" /></div>
-              <div class="form-groupe"><label class="form-label">Destinataire</label><input id="p-dest" class="form-input" placeholder="Madame, Monsieur le Directeur des Ressources Humaines" /></div>
-              <div class="form-groupe pleine"><label class="form-label">Votre motivation principale <span>*</span></label><textarea id="p-motivation" class="form-textarea" rows="3"></textarea></div>
-              <div class="form-groupe pleine"><label class="form-label">Expérience ou formation clé</label><textarea id="p-experience" class="form-textarea" rows="2"></textarea></div>
-              <div class="form-groupe"><label class="form-label">Atout 1</label><input id="p-atout1" class="form-input" /></div>
-              <div class="form-groupe"><label class="form-label">Atout 2</label><input id="p-atout2" class="form-input" /></div>
-              <div class="form-groupe"><label class="form-label">Atout 3</label><input id="p-atout3" class="form-input" /></div>
+              <div class="form-groupe"><label class="form-label">Organisation visée <span>*</span></label><input id="p-org" class="form-input" placeholder="Nom de l'entreprise ou de l'organisation." /></div>
+              <div class="form-groupe"><label class="form-label">Destinataire</label><input id="p-dest" class="form-input" placeholder="Nom ou fonction du destinataire." /></div>
+              <div class="form-groupe pleine"><label class="form-label">Votre motivation principale <span>*</span></label><textarea id="p-motivation" class="form-textarea" placeholder="Expliquez pourquoi ce poste vous intéresse." rows="3"></textarea></div>
+              <div class="form-groupe pleine"><label class="form-label">Expérience ou formation clé</label><textarea id="p-experience" class="form-textarea" placeholder="Indiquez l'expérience ou la formation la plus utile pour ce poste." rows="2"></textarea></div>
+              <div class="form-groupe"><label class="form-label">Atout 1</label><input id="p-atout1" class="form-input" placeholder="Exemple : Rigueur et organisation." /></div>
+              <div class="form-groupe"><label class="form-label">Atout 2</label><input id="p-atout2" class="form-input" placeholder="Exemple : Sens du contact." /></div>
+              <div class="form-groupe"><label class="form-label">Atout 3</label><input id="p-atout3" class="form-input" placeholder="Exemple : Capacité d'adaptation." /></div>
             </div>
           </div>
 
@@ -157,9 +157,7 @@
           document.getElementById("zone-generateur").classList.add("hidden");
           return;
         }
-        const s = window.Auth.getSession() || {};
-        document.getElementById("p-nom").value = s.nom || "";
-        document.getElementById("p-email").value = s.email || "";
+        // Aucun champ prérempli : le formulaire démarre vide.
         ajouterExp(); ajouterFor();
         Commande.monter(document.getElementById("zone-commande"), { nomFichier: () => val("p-nom").replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_]/g, "") || "document" });
         document.addEventListener("commande:maj", rafraichirPack);
@@ -208,17 +206,17 @@
       function ajouterExp() {
         const d = document.createElement("div"); d.className = "bloc-item svc-item exp-item";
         d.innerHTML = `<div class="grille-2 svc-grille-2">
-          <input class="form-input exp-poste" placeholder="Poste" /><input class="form-input exp-entreprise" placeholder="Employeur" />
-          <input class="form-input exp-debut" placeholder="Début (ex. 2022)" /><input class="form-input exp-fin" placeholder="Fin (vide = en cours)" />
-          <textarea class="form-textarea exp-desc pleine" rows="2" placeholder="Missions"></textarea></div>
+          <input class="form-input exp-poste" placeholder="Intitulé du poste occupé." /><input class="form-input exp-entreprise" placeholder="Nom de l'entreprise." />
+          <input class="form-input exp-debut" placeholder="Exemple : Janvier 2023" /><input class="form-input exp-fin" placeholder="Exemple : Décembre 2024" />
+          <textarea class="form-textarea exp-desc pleine" rows="2" placeholder="Décrivez votre expérience professionnelle."></textarea></div>
           <button type="button" class="btn btn--gris btn--sm" style="margin-top:8px;" onclick="this.parentElement.remove()">Supprimer</button>`;
         document.getElementById("liste-exp").appendChild(d);
       }
       function ajouterFor() {
         const d = document.createElement("div"); d.className = "bloc-item svc-item for-item";
         d.innerHTML = `<div class="grille-2 svc-grille-2">
-          <input class="form-input for-diplome" placeholder="Diplôme" /><input class="form-input for-etab" placeholder="Établissement" />
-          <input class="form-input for-annee" placeholder="Année" /><input class="form-input for-mention" placeholder="Mention (facultatif)" /></div>
+          <input class="form-input for-diplome" placeholder="Intitulé de votre diplôme ou formation." /><input class="form-input for-etab" placeholder="Nom de votre établissement." />
+          <input class="form-input for-annee" placeholder="Exemple : 2024" /><input class="form-input for-mention" placeholder="Exemple : Bien (facultatif)" /></div>
           <button type="button" class="btn btn--gris btn--sm" style="margin-top:8px;" onclick="this.parentElement.remove()">Supprimer</button>`;
         document.getElementById("liste-for").appendChild(d);
       }

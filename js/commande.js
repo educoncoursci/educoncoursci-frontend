@@ -25,6 +25,39 @@
     .cmd-pay{background:#fff7ed;border-radius:12px;padding:16px 18px;margin-top:16px}
     .cmd-ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee;font-size:.88rem;flex-wrap:wrap}`;
 
+  // ── Retour après paiement Wave ──
+  // Le lien marchand Wave est un lien fixe : il ne peut pas renvoyer le client vers le site tout seul.
+  // On mémorise donc la commande avant de quitter le site ; dès que la page est de nouveau affichée
+  // (retour arrière, rechargement ou retour sur l'onglet), la commande est rouverte au bon endroit.
+  // Ce retour NE confirme JAMAIS un paiement : seule la vérification serveur + validation admin le fait.
+  const CLE_ATTENTE = "pi_paiement_attente", DUREE_ATTENTE = 3 * 3600 * 1000;
+  function lireAttente() {
+    try { const a = JSON.parse(localStorage.getItem(CLE_ATTENTE) || "null"); if (a && Number.isInteger(a.id) && Date.now() - a.t < DUREE_ATTENTE) return a; } catch { /* stockage indisponible */ }
+    return null;
+  }
+  function sauverAttente(id, moyen) { try { localStorage.setItem(CLE_ATTENTE, JSON.stringify({ id, moyen, page: location.pathname, t: Date.now() })); } catch { /* ignoré */ } }
+  function effacerAttente() { try { localStorage.removeItem(CLE_ATTENTE); } catch { /* ignoré */ } }
+  let rappelRetour = null;
+  let ecoutes = false;
+  function ecouterRetour() {
+    if (ecoutes) return; ecoutes = true;
+    // Retour arrière depuis Wave (page restaurée depuis le cache du navigateur) : rechargement automatique
+    window.addEventListener("pageshow", (e) => { const a = lireAttente(); if (e.persisted && a && a.page === location.pathname) location.reload(); });
+    // Retour sur l'onglet du site sans rechargement (ex. Wave ouvert via l'application)
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && rappelRetour) rappelRetour(); });
+  }
+  // À appeler au chargement d'une page de service : rouvre la commande en attente de paiement, si elle est encore payable.
+  async function reprendre(ouvrirFn) {
+    const a = lireAttente();
+    if (!a || a.page !== location.pathname || typeof ouvrirFn !== "function") return false;
+    try {
+      const c = (await window.API.CVLM.lireCommande(a.id)).commande;
+      if (!c || (c.etat !== "a_payer" && c.etat !== "rejete")) { effacerAttente(); return false; }
+      await ouvrirFn(a.id);
+      return true;
+    } catch { return false; }
+  }
+
   // ── Panneau de paiement COMMUN (même parcours que le Premium : ① service, ② moyen,
   //    ③ instructions numérotées + bouton Payer, ④ identifiant + téléphone → « Soumettre »).
   //    Réutilisé par toutes les pages de services. Le serveur reste seul juge du paiement.
@@ -34,6 +67,7 @@
     zone.style.marginTop = "16px";
     zone.innerHTML = `
           <div class="pc-titre">① Votre service : <span data-pc="nomservice"></span> — <span data-pc="prix" style="color:var(--vert);"></span></div>
+          <div class="hidden" data-pc="ref" style="font-size:.82rem;color:var(--gris-texte);margin:-6px 0 12px;">N° de commande : <strong data-pc="refval" style="letter-spacing:.5px;user-select:all;"></strong></div>
           <div class="hidden" data-pc="rejet" style="background:#fef2f2;color:#991b1b;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.88rem;">Votre précédent paiement n'a pas pu être confirmé. Vérifiez l'identifiant et réessayez.</div>
           <div class="pc-titre" style="margin-top:18px;">② Moyen de paiement</div>
           <div class="moyen-card" data-moyen="wave" role="button" tabindex="0" aria-pressed="false">
@@ -48,11 +82,15 @@
           </div>
           <div class="hidden" data-pc="instr" style="margin-top:18px;"></div>
           <div class="hidden" data-pc="saisie" style="margin-top:20px;">
+            <div class="pc-alerte hidden" data-pc="retour">↩️ Vous revenez de la page de paiement. Ce retour ne confirme pas votre paiement : renseignez ci-dessous l'identifiant de transaction reçu par SMS, votre numéro de téléphone et votre adresse e-mail. Nous vérifions ensuite la réception des fonds avant de valider votre commande.</div>
             <div class="pc-titre">④ Saisir votre identifiant de transaction</div>
+            <div data-pc="merci" style="background:#f0f9f4;border:1px solid #bfe3cf;border-radius:10px;padding:12px 16px;font-size:.86rem;color:#14532d;margin:0 0 14px;line-height:1.5;"></div>
             <p style="font-size:.88rem;color:var(--gris-texte);margin:0 0 12px;">Trouvez l'identifiant dans le SMS reçu après votre paiement.</p>
             <div class="pc-ussd" data-pc="exemple"></div>
             <label style="font-size:.85rem;font-weight:700;display:block;margin:12px 0 6px;">Numéro de téléphone utilisé pour le paiement *</label>
-            <input class="pc-champ" data-pc="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 59 68 05 13" />
+            <input class="pc-champ" data-pc="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Exemple : 07 XX XX XX XX" />
+            <label style="font-size:.85rem;font-weight:700;display:block;margin:12px 0 6px;">Adresse e-mail pour recevoir votre document *</label>
+            <input class="pc-champ" data-pc="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="Ex : nom@exemple.com" />
             <label style="font-size:.85rem;font-weight:700;display:block;margin:12px 0 6px;">Identifiant de transaction *</label>
             <input class="pc-champ" data-pc="txid" autocomplete="off" placeholder="Ex : T_5L7D2SFHD3VMTIPJ ou 987654321" style="font-family:monospace;text-transform:uppercase;letter-spacing:1px;" />
             <div class="pc-alerte">⚠️ Chaque identifiant ne peut être utilisé qu'une seule fois. Montant exact requis. Votre document est débloqué après vérification de la réception du paiement.</div>
@@ -60,7 +98,14 @@
           </div>
 `;
     const q = (n) => zone.querySelector(`[data-pc="${n}"]`);
-    let moyenChoisi = null, derniere = null;
+    let moyenChoisi = null, derniere = null, defile = false;
+    ecouterRetour();
+    rappelRetour = () => {
+      const a = lireAttente();
+      if (!a || a.id !== derniere || Date.now() - a.t < 3000 || q("saisie").classList.contains("hidden")) return;
+      q("retour").classList.remove("hidden");
+      q("saisie").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
 
     function choisir(m) {
       const c = obtenir();
@@ -82,12 +127,15 @@
       let tete = `<div class="pc-montant" style="background:${col}14;border:1px solid ${col}30;"><small>Montant à payer</small><strong style="color:${col}">${montant} FCFA</strong></div>`;
       let bouton = "";
       if (infos.modePaiement === "lien" && /^https:\/\//i.test(infos.lienPaiement || "")) {
-        bouton = `<a href="${esc(infos.lienPaiement)}" target="_blank" rel="noopener" class="pc-payer" style="background:${col}">Payer ${montant} FCFA avec ${NOMS[m]} →</a>`;
+        // Ouverture dans la MÊME fenêtre (pas de nouvel onglet) : la commande est mémorisée avant de quitter le site.
+        bouton = `<a href="${esc(infos.lienPaiement)}" data-lien-paiement class="pc-payer" style="background:${col}">Payer ${montant} FCFA avec ${NOMS[m]} →</a>`;
       } else {
         tete = `<div class="pc-montant" style="background:${col}14;border:1px solid ${col}30;"><small>Numéro ${NOMS[m]} marchand</small><strong style="color:${col};letter-spacing:2px;">${esc(infos.numero || "Non configuré")}</strong><div style="font-size:.8rem;color:var(--gris-texte);margin-top:4px;">Montant exact : <b>${montant} FCFA</b></div></div>`;
         if (m === "orange" && infos.ussd) bouton = `<a href="tel:${encodeURIComponent(infos.ussd)}" class="pc-payer" style="background:${col}">Payer ${montant} FCFA avec ${NOMS[m]} →</a>`;
       }
       zi.innerHTML = `<div class="pc-titre">③ Effectuer le paiement</div>${tete}${etapes}${bouton}`;
+      const lienPaiement = zi.querySelector("[data-lien-paiement]");
+      if (lienPaiement) lienPaiement.addEventListener("click", () => sauverAttente(c.id, m));
       q("exemple").textContent = "Réf: " + (infos.format_exemple || "");
       zi.classList.remove("hidden"); saisie.classList.remove("hidden");
     }
@@ -99,10 +147,13 @@
       const tel = q("tel").value.replace(/[\s.\-()]/g, "");
       if (!moyenChoisi) { toast("Choisissez d'abord un moyen de paiement.", "warn"); return; }
       if (!/^\+?\d{8,15}$/.test(tel)) { toast("Indiquez le numéro de téléphone utilisé pour le paiement.", "warn"); return; }
+      const email = q("email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast("Indiquez une adresse e-mail valide : votre document vous y sera envoyé.", "warn"); return; }
       if (txId.length < 5) { toast("Saisissez l'identifiant de transaction.", "warn"); return; }
       const b = q("payer"); b.disabled = true;
       try {
-        const res = await window.API.CVLM.payerCommande(c.id, moyenChoisi, txId, tel);
+        const res = await window.API.CVLM.payerCommande(c.id, moyenChoisi, txId, tel, email);
+        effacerAttente();
         toast(res.message || "Identifiant reçu.", "succes");
         q("txid").value = "";
         await apres();
@@ -122,8 +173,18 @@
         q("prix").textContent = Number(c.prix_fcfa).toLocaleString("fr-FR") + " FCFA";
         q("nomservice").textContent = c.nom;
         q("rejet").classList.toggle("hidden", c.etat !== "rejete");
-        if (derniere !== c.id) { derniere = c.id; moyenChoisi = null; }
+        q("ref").classList.toggle("hidden", !c.reference);
+        q("refval").textContent = c.reference || "";
+        const doc = String(c.type || "").startsWith("cv-") ? "CV" : String(c.type || "").startsWith("lm-") ? "lettre de motivation" : "document";
+        q("merci").textContent = `Merci pour votre confiance ! Après réception et vérification de votre paiement, votre ${doc} vous sera envoyé directement par e-mail sous 24 heures. Veuillez renseigner correctement votre numéro de téléphone et votre adresse e-mail afin de faciliter le traitement de votre commande.`;
+        if (!q("email").value) { try { q("email").value = window.Auth?.getSession?.()?.email || ""; } catch { /* confort */ } }
+        if (derniere !== c.id) { derniere = c.id; moyenChoisi = null; defile = false; }
+        const a = lireAttente();
+        const retour = !!(a && a.id === c.id);
+        if (retour && !moyenChoisi) moyenChoisi = a.moyen;
         choisir(moyenChoisi);
+        q("retour").classList.toggle("hidden", !retour);
+        if (retour && !defile) { defile = true; setTimeout(() => q("saisie").scrollIntoView({ behavior: "smooth", block: "start" }), 400); }
       },
     };
   }
@@ -143,7 +204,7 @@
 
         <div class="cmd-pay hidden" data-r="verification">
           <strong>Paiement reçu, vérification en cours.</strong>
-          <p style="margin:6px 0 12px;font-size:.9rem;">Notre équipe confirme la réception des fonds (24 h maximum). Votre document sera téléchargeable dès la validation.</p>
+          <p style="margin:6px 0 12px;font-size:.9rem;">Notre équipe confirme la réception des fonds (24 h maximum). Votre document vous sera envoyé par e-mail et sera téléchargeable dès la validation.<span data-r="refcmd"></span></p>
           <button class="btn btn--outline-vert btn--sm" data-r="actualiser">Actualiser le statut</button>
         </div>
 
@@ -157,6 +218,7 @@
     r("actualiser").onclick = actualiser;
     r("telecharger").onclick = telecharger;
     r("copier").onclick = async () => { if (courante?.contenu) { await window.Utils?.copierTexte?.(courante.contenu); toast("Texte copié.", "succes"); } };
+    reprendre(ouvrir); // retour de Wave : rouvre la commande en attente de paiement
   }
 
   const el = (n) => racine.querySelector(`[data-r="${n}"]`);
@@ -171,6 +233,7 @@
     else { el("texte").textContent = c.apercu?.visible || ""; el("flou").textContent = c.apercu?.flou || ""; montrer("flou", true); }
     montrer("paiement", c.etat === "a_payer" || c.etat === "rejete");
     montrer("verification", c.etat === "en_verification");
+    el("refcmd").textContent = c.reference ? " Votre numéro de commande : " + c.reference + "." : "";
     montrer("valide", c.etat === "valide" && !valideMasque);
     montrer("doc", !(c.etat === "valide" && valideMasque));
     if (c.etat === "a_payer" || c.etat === "rejete") {
@@ -212,5 +275,5 @@
     } catch { /* confort : silence en cas d'erreur */ }
   }
 
-  window.Commande = { monter, afficher, ouvrir, lister, monterPaiement };
+  window.Commande = { monter, afficher, ouvrir, lister, monterPaiement, reprendre };
 })();

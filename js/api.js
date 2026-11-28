@@ -963,10 +963,10 @@ return apiCall("/cv/commande");
 async lireCommande(id) {
 return apiCall(`/cv/commande/${encodeURIComponent(id)}`);
 },
-async payerCommande(id, moyen, txId, telephone) {
+async payerCommande(id, moyen, txId, telephone, email) {
 return apiCall(`/cv/commande/${encodeURIComponent(id)}/payer`, {
 method: "POST",
-body: JSON.stringify({ moyen, txId, telephone }),
+body: JSON.stringify({ moyen, txId, telephone, email }),
 });
 },
 async telechargerCommandePDF(id, nomFichier, prefixe = "CV") {
