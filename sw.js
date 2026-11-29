@@ -3,7 +3,7 @@
 //  Cache statique + stratégie network-first pour l'API
 // ============================================================
 
-const CACHE_NOM     = "proinsertion-v77"; // ⚠️ Incrémente ce numéro (v3, v4…) à
+const CACHE_NOM     = "proinsertion-v79"; // ⚠️ Incrémente ce numéro (v3, v4…) à
 // chaque déploiement qui touche un fichier de CACHE_STATIQUE (surtout
 // js/api.js) — c'est ce qui force le Service Worker à jeter l'ancien
 // cache et retélécharger les fichiers à jour. Sans ça, un visiteur
@@ -14,9 +14,6 @@ const CACHE_NOM     = "proinsertion-v77"; // ⚠️ Incrémente ce numéro (v3, 
 // cache ne change pas.
 const CACHE_STATIQUE = [
 "/",
-"/index.html",
-"/concours.html",
-"/boutique.html",
 "/css/style.css",
 "/css/components.css",
 "/css/dashboard.css",
@@ -70,10 +67,20 @@ JSON.stringify({ error: "Hors ligne. Vérifiez votre connexion." }),
 return;
 }
 
+// Pages (navigation) → toujours le réseau. On ne sert JAMAIS une page depuis le cache :
+// Cloudflare redirige /page.html vers /page, et une réponse « redirigée » en cache
+// provoque l'erreur ERR_FAILED (« Ce site est inaccessible ») sur ces pages.
+if (event.request.mode === "navigate") {
+event.respondWith(
+fetch(event.request).catch(() => caches.match("/").then(r => r || Response.error()))
+);
+return;
+}
+
 // Assets statiques → cache-first
 event.respondWith(
 caches.match(event.request).then(cached => {
-if (cached) return cached;
+if (cached && !cached.redirected) return cached;
 return fetch(event.request).then(response => {
 // Met en cache les nouvelles ressources statiques
 if (response.ok && event.request.method === "GET") {
@@ -83,9 +90,7 @@ caches.open(CACHE_NOM).then(cache => cache.put(event.request, clone));
 return response;
 }).catch(() => {
 // Page offline de secours
-if (event.request.mode === "navigate") {
-return caches.match("/index.html");
-}
+return Response.error();
 });
 })
 );

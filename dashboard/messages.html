@@ -73,7 +73,7 @@
   <body style="background: var(--gris-clair)">
     <div id="site-header"></div>
 
-    <main class="container" style="max-width: 980px; padding: 28px 20px 60px;">
+    <main class="container" style="max-width: 980px; padding: calc(var(--navbar-h, 70px) + 28px) 20px 60px;">
       <h1 style="margin-bottom:16px;">💌 Messages</h1>
 
       <div class="msg-layout">
@@ -130,7 +130,7 @@
       async function chargerConversations() {
         const div = document.getElementById("msg-liste");
         try {
-          const { conversations } = await window.API.Messages.conversations();
+          const { conversations = [] } = (await window.API.Messages.conversations()) || {};
           if (conversations.length === 0) {
             div.innerHTML = `
       <div style="padding:24px 16px;text-align:center;color:var(--gris-texte);font-size:0.85rem;">
