@@ -547,6 +547,10 @@ async rejeterTransaction(id) {
 return apiCall(`/payment/rejeter/${id}`, { method: "POST" });
 },
 
+async renvoyerDocuments(id) {
+return apiCall(`/payment/renvoyer/${id}`, { method: "POST" });
+},
+
 async resilier(userId) {
 return apiCall("/payment/resiliation", {
 method: "POST",

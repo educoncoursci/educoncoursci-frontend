@@ -43,7 +43,13 @@ function getSession() {
 try {
 const user = localStorage.getItem(CLE_USER);
 if (!user || user === "undefined" || user === "null") return null;
-return JSON.parse(user);
+const u = JSON.parse(user);
+// Photo enregistrée avec une adresse relative (/uploads/…) : elle est servie par le serveur
+// (autre domaine que le site) → on complète l'adresse pour qu'elle s'affiche.
+if (u && typeof u.photo_url === "string" && u.photo_url.indexOf("/uploads/") === 0 && window.API_URL) {
+u.photo_url = String(window.API_URL).replace(/\/api\/?$/, "") + u.photo_url;
+}
+return u;
 } catch {
 // Session locale corrompue (ex: ancienne valeur "undefined" écrite par
 // une version antérieure du code) — on la purge immédiatement plutôt

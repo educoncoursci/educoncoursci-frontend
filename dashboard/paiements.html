@@ -193,6 +193,13 @@
         const dateFr = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
         const fin = membre.premium && membre.premium_expire ? new Date(membre.premium_expire) : null;
         const reste = fin ? Math.ceil((fin - new Date()) / 86400000) : null;
+        // Logo du moyen de paiement (Wave / Orange Money) devant chaque transaction
+        const logoMoyen = (moyen) => {
+          const m = String(moyen || "").toLowerCase();
+          if (m.includes("wave")) return '<img src="/assets/paiement/logo-wave.png" alt="Wave" width="40" height="40" loading="lazy" style="width:40px;height:40px;border-radius:10px;object-fit:cover;display:block;" />';
+          if (m.includes("orange")) return '<img src="/assets/paiement/logo-orange-money.png" alt="Orange Money" width="40" height="40" loading="lazy" style="width:40px;height:40px;border-radius:10px;object-fit:cover;display:block;" />';
+          return "📱";
+        };
         const echapper = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
         if (membre.premium) {
           const bientot = reste !== null && reste <= 7;
@@ -251,7 +258,7 @@
               (t) => `
       <div class="paiement-item">
         <div class="paiement-item__gauche">
-          <div class="paiement-item__icone">${t.moyen?.includes("Wave") ? "🌊" : "🟠"}</div>
+          <div class="paiement-item__icone" style="background:transparent;">${logoMoyen(t.moyen)}</div>
           <div>
             <div class="paiement-item__plan">Premium ${t.plan}</div>
             <div class="paiement-item__meta">${t.moyen} · ${t.date ? new Date(t.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "—"}</div>
