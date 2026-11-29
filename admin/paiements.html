@@ -324,7 +324,9 @@
                  <button class="btn btn--vert btn--sm" onclick="validerTx(${t.id})">Valider</button>
                  <button class="btn btn--gris btn--sm" onclick="rejeterTx(${t.id})">Rejeter</button>
                </div>`
-            : `<span style="color:var(--gris-texte);font-size:0.8rem;">—</span>`
+            : t.statut === "validé" && t.email_client
+              ? `<button class="btn btn--gris btn--sm" onclick="renvoyerTx(${t.id})" title="Renvoyer le document par e-mail à ${echapperHtml(t.email_client)}">✉ Renvoyer</button>`
+              : `<span style="color:var(--gris-texte);font-size:0.8rem;">—</span>`
         }
       </td>
     </tr>`,
@@ -338,6 +340,16 @@
           const data = await window.API.Paiement.validerTransaction(id);
           window.afficherToast(data.message || "Transaction validée.", "succes");
           await charger();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function renvoyerTx(id) {
+        if (!confirm("Renvoyer le document par e-mail au client ?")) return;
+        try {
+          const data = await window.API.Paiement.renvoyerDocuments(id);
+          window.afficherToast(data.message || "Document renvoyé.", "succes");
         } catch (err) {
           window.afficherToast("Erreur : " + err.message, "erreur");
         }
