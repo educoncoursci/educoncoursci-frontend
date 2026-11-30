@@ -125,16 +125,12 @@
             <!-- Panneau photo de profil (Lot 6) -->
             <div id="panneau-photo" class="hidden" style="background: var(--gris-clair); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;">
               <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 10px;">Changer ma photo de profil</div>
-              <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 10px;">
-                <input type="url" id="photo-url" placeholder="https://... (lien d'une image déjà en ligne)" style="padding: 9px 12px; border: 1.5px solid var(--gris-bordure); border-radius: 8px; font-size: 0.85rem;">
-                <button class="btn btn--vert btn--sm" onclick="definirPhotoParUrl()">Utiliser ce lien</button>
-              </div>
-              <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <input type="file" id="photo-fichier" accept="image/jpeg,image/png,image/webp" style="font-size: 0.82rem;">
                 <button class="btn btn--outline-vert btn--sm" onclick="uploaderPhotoFichier()">Uploader</button>
               </div>
               <div style="font-size: 0.75rem; color: var(--gris-texte); margin-top: 8px;">
-                Le lien externe est recommandé (plus fiable). Format image acceptés pour l'upload : JPG, PNG, WebP — 5 Mo max.
+                Formats acceptés : JPG, PNG, WebP — 5 Mo max.
               </div>
               <div id="msg-photo" class="hidden" style="margin-top: 8px; font-size: 0.82rem;"></div>
             </div>
@@ -391,21 +387,6 @@
           document.getElementById("sidebar-avatar").style.backgroundSize = "cover";
           document.getElementById("sidebar-avatar").style.backgroundPosition = "center";
           document.getElementById("sidebar-avatar").textContent = "";
-        }
-      }
-
-      async function definirPhotoParUrl() {
-        const url = document.getElementById("photo-url").value.trim();
-        const msg = document.getElementById("msg-photo");
-        if (!url) return affMsg(msg, "Collez un lien d'image.", "erreur");
-        try {
-          const session = window.Auth.getSession();
-          await window.API.Users.definirPhotoUrl(session.id, url);
-          await window.Auth.rafraichirProfil();
-          afficherAvatar(window.Auth.getSession());
-          affMsg(msg, "Photo mise à jour !", "succes");
-        } catch (err) {
-          affMsg(msg, err.message, "erreur");
         }
       }
 
