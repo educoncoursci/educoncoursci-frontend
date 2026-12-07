@@ -1146,8 +1146,8 @@ async marquerSmsEnvoye(id) {
 return apiCall(`/admin/notifs/sms-file/${id}`, { method: "PATCH" });
 },
 
-async securite(jours = 7) {
-return apiCall(`/admin/securite?jours=${encodeURIComponent(jours)}`);
+async securite(jours = 7, filtre = "important") {
+return apiCall(`/admin/securite?jours=${encodeURIComponent(jours)}&filtre=${encodeURIComponent(filtre)}`);
 },
 
 async sauvegardes() {
