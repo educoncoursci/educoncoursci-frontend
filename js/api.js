@@ -1146,6 +1146,18 @@ async marquerSmsEnvoye(id) {
 return apiCall(`/admin/notifs/sms-file/${id}`, { method: "PATCH" });
 },
 
+async securite(jours = 7) {
+return apiCall(`/admin/securite?jours=${encodeURIComponent(jours)}`);
+},
+
+async sauvegardes() {
+return apiCall("/admin/sauvegardes");
+},
+
+async lancerSauvegarde() {
+return apiCall("/admin/sauvegardes", { method: "POST" });
+},
+
 async journal(params = {}) {
 const qs = new URLSearchParams(params).toString();
 return apiCall(`/admin/journal${qs ? "?" + qs : ""}`);
