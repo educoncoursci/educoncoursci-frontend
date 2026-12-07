@@ -109,9 +109,13 @@
           </div>
 
           <h2 style="font-size:1rem;margin:0 0 10px;">Événements récents</h2>
+          <select id="filtre-evt" onchange="charger()" style="padding:9px 12px;border:1.5px solid var(--gris-bordure);border-radius:10px;font-size:0.85rem;margin-bottom:10px;">
+            <option value="important">Alertes et échecs de connexion</option>
+            <option value="tous">Tous les événements (connexions, inscriptions…)</option>
+          </select>
           <div class="admin-tableau-wrap">
             <table class="admin-tableau">
-              <thead><tr><th>Date</th><th>Type</th><th>E-mail</th><th>Adresse IP</th><th>Détails</th></tr></thead>
+              <thead><tr><th>Date</th><th>Type</th><th>Personne</th><th>Appareil</th><th>Adresse IP</th><th>Détails</th></tr></thead>
               <tbody id="tbody-evt"></tbody>
             </table>
           </div>
@@ -143,11 +147,28 @@
       };
       const BADGE = { alerte: "badge--rouge", notice: "badge--orange", info: "badge--gris" };
 
+      const DETAILS = {
+        echec_connexion: "Mot de passe incorrect pour ce compte.",
+        compte_bloque: "Compte bloqué temporairement après trop d'échecs.",
+        connexion: "Connexion réussie.",
+        inscription: "Nouveau compte créé.",
+        mot_de_passe_change: "Le titulaire a changé son mot de passe.",
+        mot_de_passe_reinitialise: "Mot de passe réinitialisé via le lien reçu par e-mail.",
+      };
+
+      function appareil(ua) {
+        if (!ua) return "—";
+        const nav = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Navigateur inconnu";
+        const sys = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+        const type = /Mobile|iPhone|Android.*Mobile/.test(ua) ? "Mobile" : "Ordinateur";
+        return `${nav}${sys ? " sur " + sys : ""} (${type})`;
+      }
+
       function taille(o) { return o > 1048576 ? (o / 1048576).toFixed(1) + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; }
 
       async function charger() {
         try {
-          const [s, b] = await Promise.all([window.API.Admin.securite(7), window.API.Admin.sauvegardes()]);
+          const [s, b] = await Promise.all([window.API.Admin.securite(7, document.getElementById("filtre-evt").value), window.API.Admin.sauvegardes()]);
           const nbAlertes = (s.evenements || []).filter((e) => e.gravite === "alerte").length;
           document.getElementById("sous-titre").textContent = `7 derniers jours — ${nbAlertes} alerte(s)`;
           document.getElementById("tbody-ips").innerHTML = (s.ips_actives || []).length
@@ -157,10 +178,11 @@
             ? s.evenements.map((e) => `<tr>
                 <td style="font-size:0.82rem;color:var(--gris-texte);white-space:nowrap;">${new Date(e.created_at).toLocaleString("fr-FR")}</td>
                 <td><span class="badge ${BADGE[e.gravite] || "badge--gris"}" style="font-size:0.75rem;">${echapperHtml(LIBELLES[e.type] || e.type)}</span></td>
-                <td style="font-size:0.85rem;">${echapperHtml(e.email || "—")}</td>
+                <td style="font-size:0.85rem;">${e.nom ? `<b>${echapperHtml(e.nom)}</b><br>` : ""}${echapperHtml(e.email || "—")}</td>
+                <td style="font-size:0.82rem;">${echapperHtml(appareil(e.user_agent))}</td>
                 <td style="font-size:0.85rem;">${echapperHtml(e.ip || "—")}</td>
-                <td style="font-size:0.82rem;color:var(--gris-texte);max-width:320px;">${echapperHtml(e.details || "")}</td></tr>`).join("")
-            : `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucun événement à signaler.</td></tr>`;
+                <td style="font-size:0.82rem;color:var(--gris-texte);max-width:320px;">${echapperHtml(e.details || DETAILS[e.type] || "")}</td></tr>`).join("")
+            : `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucun événement à signaler.</td></tr>`;
           document.getElementById("tbody-sauv").innerHTML = (b.sauvegardes || []).length
             ? b.sauvegardes.map((f) => `<tr>
                 <td style="font-size:0.85rem;">${echapperHtml(f.nom)}</td>
