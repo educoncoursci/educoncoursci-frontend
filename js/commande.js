@@ -133,7 +133,8 @@
         tete = `<div class="pc-montant" style="background:${col}14;border:1px solid ${col}30;"><small>Numéro ${NOMS[m]} marchand</small><strong style="color:${col};letter-spacing:2px;">${esc(infos.numero || "Non configuré")}</strong><div style="font-size:.8rem;color:var(--gris-texte);margin-top:4px;">Montant exact : <b>${montant} FCFA</b></div></div>`;
         if (m === "orange" && infos.ussd) bouton = `<a href="tel:${encodeURIComponent(infos.ussd)}" class="pc-payer" style="background:${col}">Payer ${montant} FCFA avec ${NOMS[m]} →</a>`;
       }
-      zi.innerHTML = `<div class="pc-titre">③ Effectuer le paiement</div>${tete}${etapes}${bouton}`;
+      const avert = `<div style="background:#fff8e6;border:1px solid #f1d58a;border-radius:10px;padding:10px 14px;font-size:.82rem;line-height:1.5;color:#6b4e00;margin:0 0 14px;">🔒 <b>Votre sécurité :</b> nous ne vous demanderons jamais votre code secret (PIN) Wave ou Orange Money. Ne le communiquez à personne, ni sur ce site, ni par WhatsApp ou par SMS.</div>`;
+      zi.innerHTML = `<div class="pc-titre">③ Effectuer le paiement</div>${tete}${etapes}${avert}${bouton}`;
       const lienPaiement = zi.querySelector("[data-lien-paiement]");
       if (lienPaiement) lienPaiement.addEventListener("click", () => sauverAttente(c.id, m));
       q("exemple").textContent = "Réf: " + (infos.format_exemple || "");
