@@ -2,7 +2,7 @@
   "id": "/",
   "name": "ProInsertion CI",
   "short_name": "ProInsertion",
-  "description": "Votre CV, votre lettre de motivation et vos offres d'emploi en Côte d'Ivoire. Analyse d'offres, préparation aux entretiens et concours.",
+  "description": "Votre CV, votre lettre de motivation et vos offres d'emploi en Côte d'Ivoire. Analyse d'offres et préparation aux entretiens.",
   "start_url": "/dashboard/index.html?source=app",
   "scope": "/",
   "display": "standalone",
