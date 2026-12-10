@@ -79,7 +79,7 @@ const EDUCONCOURSCI_HEADER_HTML = `<nav class="navbar" id="navbar">
             </div>
           </li>
           <li><a href="/assistance-sociale.html" class="navbar__link">Assistance Sociale</a></li>
-          <li><a href="/boutique.html" class="navbar__link">Premium</a></li>
+          <li><a href="/premium.html" class="navbar__link">Premium</a></li>
         </ul>
 
         <div class="navbar__actions" id="navbar-actions">
@@ -169,7 +169,7 @@ const EDUCONCOURSCI_FOOTER_HTML = `<footer class="footer footer--compact">
           <a href="/documents-admin.html" class="footer__lien">Documents Admin</a>
           <a href="/emploi.html" class="footer__lien">Emploi & Stages</a>
           <a href="/assistance-sociale.html" class="footer__lien">Assistance Sociale</a>
-          <a href="/boutique.html" class="footer__lien">Premium</a>
+          <a href="/premium.html" class="footer__lien">Premium</a>
           <a href="/alertes.html" class="footer__lien">Alertes e-mail</a>
           <a href="/guide.html" class="footer__lien">Guide d'utilisation</a>
           <a href="/auth/login.html" class="footer__lien">Connexion</a>
@@ -210,7 +210,7 @@ function construireHeaderMembre() {
     ["/assistance-sociale.html", "Assistance sociale", "aide"],
     ["/communaute.html", "Communauté", "utilisateurs"],
     ["/marketplace.html", "Marketplace", "panier"],
-    ["/boutique.html", "Abonnement Premium", "etoile"],
+    ["/premium.html", "Abonnement Premium", "etoile"],
   ];
   return `<nav class="navbar navbar--membre" id="navbar">
       <div class="navbar__inner">

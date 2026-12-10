@@ -21,3 +21,7 @@
 /bibliotheque.html        /concours.html   301
 /actualites.html          /index.html      301
 /dashboard/mes-downloads.html  /dashboard/index.html  301
+
+# Page Abonnement Premium (ancienne adresse « boutique »)
+/boutique.html   /premium.html   301
+/boutique        /premium.html   301

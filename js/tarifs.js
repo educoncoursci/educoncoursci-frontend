@@ -45,7 +45,7 @@
     "documents-administratifs": ["/documents-redaction.html", "Rédiger un document"],
     "documents-academiques": ["/documents-redaction.html", "Rédiger un document"],
     "accompagnement": ["/documents-redaction.html", "Améliorer mon CV"],
-    "abonnement": ["/boutique.html", "Voir les formules"],
+    "abonnement": ["/premium.html", "Voir les formules"],
     "recruteurs": ["/publier-offre.html", "Publier une offre"],
   };
 

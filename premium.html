@@ -1,0 +1,806 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <link rel="canonical" href="https://proinsertionci.org/premium.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Premium — ProInsertion CI</title>
+    <meta
+      name="description"
+      content="Abonnement Premium ProInsertion CI. Outils illimités, analyse ATS, modèles de CV premium et adaptation du CV aux offres. Paiement Wave CI ou Orange Money."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ProInsertion CI" />
+    <meta property="og:title" content="Boutique Premium — ProInsertion CI" />
+    <meta property="og:description" content="Abonnement Premium ProInsertion CI. Outils illimités, analyse ATS, modèles de CV premium et adaptation du CV aux offres. Paiement Wave CI ou Orange Money." />
+    <meta property="og:image" content="https://proinsertionci.org/assets/og-image.jpg" />
+    <meta property="og:url" content="https://proinsertionci.org/premium.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Boutique Premium — ProInsertion CI" />
+    <meta name="twitter:description" content="Abonnement Premium ProInsertion CI. Outils illimités, analyse ATS, modèles de CV premium et adaptation du CV aux offres. Paiement Wave CI ou Orange Money." />
+    <meta name="twitter:image" content="https://proinsertionci.org/assets/og-image.jpg" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/recherche.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <style>
+      .plans-grille {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .avantage-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--gris-bordure);
+      }
+      .avantage-item:last-child {
+        border: none;
+      }
+      .avantage-icone {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(26, 107, 60, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--gris-bordure);
+      }
+      .faq-question {
+        padding: 16px 0;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .faq-reponse {
+        padding: 0 0 16px;
+        font-size: 0.9rem;
+        color: var(--gris-texte);
+        line-height: 1.7;
+        display: none;
+      }
+      .faq-reponse.ouvert {
+        display: block;
+      }
+      @media (max-width: 900px) {
+        .plans-grille {
+          grid-template-columns: 1fr;
+          max-width: 440px;
+        }
+      }
+    </style>
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <!-- HERO BOUTIQUE -->
+
+    <section
+      style="
+        background: var(--gradient-hero);
+        padding: calc(var(--navbar-h) + 50px) 0 60px;
+        text-align: center;
+        color: #fff;
+      "
+      class="main-content"
+    >
+      <div class="container">
+        <!-- Bandeau si déjà Premium -->
+        <div
+          id="bandeau-deja-premium"
+          class="hidden"
+          style="
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+          "
+        >
+          <span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Vous êtes déjà abonné Premium ! Votre abonnement expire le
+          <span id="date-expiration"></span>.
+        </div>
+
+        <!-- Raison (si redirigé) -->
+        <div
+          id="bandeau-raison"
+          class="hidden"
+          style="
+            background: rgba(245, 130, 13, 0.25);
+            border: 1px solid rgba(245, 130, 13, 0.5);
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fde68a;
+          "
+        >
+          ⭐ Cette fonctionnalité est réservée aux abonnés Premium. Choisissez un plan pour y
+          accéder.
+        </div>
+
+        <div style="font-size: 3.5rem; margin-bottom: 16px">⭐</div>
+        <h1
+          style="
+            color: #fff;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 14px;
+          "
+        >
+          Passez à l'essentiel avec <span style="color: #fde68a">Premium</span>
+        </h1>
+        <p
+          style="
+            opacity: 0.85;
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto 12px;
+            line-height: 1.7;
+          "
+        >
+          Utilisation illimitée des outils, analyse ATS, modèles de CV premium et adaptation de votre CV aux offres d'emploi. Paiement direct par Wave CI ou Orange Money — aucune carte
+          bancaire.
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+          "
+        >
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.12);
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              border-radius: 10px;
+              padding: 8px 18px;
+              font-size: 0.88rem;
+              font-weight: 600;
+            "
+          >
+            <img src="/assets/paiement/logo-wave.png" alt="" width="22" height="22" style="display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px;">Wave CI
+          </div>
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.12);
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              border-radius: 10px;
+              padding: 8px 18px;
+              font-size: 0.88rem;
+              font-weight: 600;
+            "
+          >
+            <img src="/assets/paiement/logo-orange-money.png" alt="" width="22" height="22" style="display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px;">Orange Money
+          </div>
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.12);
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              border-radius: 10px;
+              padding: 8px 18px;
+              font-size: 0.88rem;
+              font-weight: 600;
+            "
+          >
+            <span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Activation sous 24h
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS PREMIUM -->
+
+    <section style="background: var(--gris-clair); padding: 60px 0">
+      <div class="container">
+        <div class="section__en-tete">
+          <h2>Choisir votre plan</h2>
+          <p>
+            Tous les plans donnent accès à l'ensemble des services Premium d'insertion professionnelle. Les informations sur les concours restent 100 % gratuites.
+          </p>
+        </div>
+
+        <div class="plans-grille" id="plans-grille">
+          <!-- Skeleton -->
+          <div
+            class="skeleton"
+            style="height: 480px; border-radius: 20px"
+          ></div>
+          <div
+            class="skeleton"
+            style="height: 480px; border-radius: 20px"
+          ></div>
+          <div
+            class="skeleton"
+            style="height: 480px; border-radius: 20px"
+          ></div>
+        </div>
+
+        <p
+          style="
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.85rem;
+            color: var(--gris-texte);
+          "
+        >
+          <span data-icone="cadenas" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Paiement par Wave ou Orange Money · Pas de renouvellement automatique ·
+          Activation après vérification du paiement, sous 24 h
+        </p>
+      </div>
+    </section>
+
+    <!-- CE QUI EST INCLUS -->
+
+    <section style="background: var(--blanc); padding: 60px 0">
+      <div class="container">
+        <div class="section__en-tete">
+          <span class="section__tag"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Inclus dans Premium</span>
+          <h2>Tout ce que vous obtenez</h2>
+        </div>
+        <div
+          style="
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--blanc);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gris-bordure);
+            padding: 8px 28px;
+          "
+        >
+          <div class="avantage-item">
+            <div class="avantage-icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+            <div>
+              <div style="font-weight: 800; margin-bottom: 4px">
+                Analyse ATS et adaptation du CV
+              </div>
+              <p
+                style="margin: 0; font-size: 0.88rem; color: var(--gris-texte)"
+              >
+                Vérifiez la compatibilité de votre CV avec les logiciels de tri
+                et adaptez-le à chaque offre d'emploi.
+              </p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icone"><span data-icone="etoile" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+            <div>
+              <div style="font-weight: 800; margin-bottom: 4px">
+                Générateur CV & LM
+              </div>
+              <p
+                style="margin: 0; font-size: 0.88rem; color: var(--gris-texte)"
+              >
+                Générez un CV professionnel et une lettre de motivation adaptés
+                aux recruteurs ivoiriens.
+              </p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+            <div>
+              <div style="font-weight: 800; margin-bottom: 4px">
+                Analyse approfondie des offres
+              </div>
+              <p
+                style="margin: 0; font-size: 0.88rem; color: var(--gris-texte)"
+              >
+                Comparez votre CV à une offre d'emploi et repérez les mots-clés
+                qui vous manquent.
+              </p>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+            <div>
+              <div style="font-weight: 800; margin-bottom: 4px">
+                Support prioritaire
+              </div>
+              <p
+                style="margin: 0; font-size: 0.88rem; color: var(--gris-texte)"
+              >
+                Vos questions sur vos documents et candidatures traitées en
+                priorité.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARAISON GRATUIT VS PREMIUM -->
+
+    <section style="background: var(--gris-clair); padding: 60px 0">
+      <div class="container">
+        <div class="section__en-tete"><h2>Gratuit vs Premium</h2></div>
+        <div style="max-width: 700px; margin: 0 auto; overflow-x: auto">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              background: var(--blanc);
+              border-radius: var(--radius-xl);
+              overflow: hidden;
+              box-shadow: var(--ombre-sm);
+            "
+          >
+            <thead>
+              <tr>
+                <th
+                  style="
+                    padding: 16px 20px;
+                    text-align: left;
+                    background: var(--gris-clair);
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    color: var(--gris-texte);
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                  "
+                >
+                  Fonctionnalité
+                </th>
+                <th
+                  style="
+                    padding: 16px 20px;
+                    text-align: center;
+                    background: var(--gris-clair);
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    color: var(--gris-texte);
+                  "
+                >
+                  🆓 Gratuit
+                </th>
+                <th
+                  style="
+                    padding: 16px 20px;
+                    text-align: center;
+                    background: rgba(26, 107, 60, 0.08);
+                    font-size: 0.85rem;
+                    font-weight: 800;
+                    color: var(--vert);
+                  "
+                >
+                  ⭐ Premium
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+                            <tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Informations et alertes concours (toujours gratuites)
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+              <tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Générateur de CV et lettres (limité par jour)
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+<tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Utilisation illimitée
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Non inclus">❌</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+<tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Analyse ATS du CV
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Non inclus">❌</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+<tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Adaptation du CV à une offre
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Non inclus">❌</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+<tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Modèles de CV premium
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Non inclus">❌</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+<tr>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    font-size: 0.9rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  Support prioritaire
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Non inclus">❌</span>
+                </td>
+                <td
+                  style="
+                    padding: 13px 20px;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    border-bottom: 1px solid var(--gris-clair);
+                    background: rgba(26, 107, 60, 0.03);
+                  "
+                >
+                  <span style="font-size:1.15rem;line-height:1;" role="img" aria-label="Inclus">✅</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="text-align: center; margin-top: 32px">
+          <a href="#plans-grille" class="btn btn--primaire btn--lg"
+            >Choisir mon plan →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section style="background: var(--blanc); padding: 60px 0">
+      <div class="container">
+        <div class="section__en-tete"><h2><span data-icone="aide" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Questions fréquentes</h2></div>
+        <div style="max-width: 700px; margin: 0 auto" id="faq">
+                    <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Comment fonctionne le paiement ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Vous envoyez le montant par Wave ou Orange Money au numéro indiqué, puis vous saisissez l'identifiant de transaction reçu par SMS. Votre compte est activé après vérification de votre paiement, sous 24 h au plus.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Mon abonnement se renouvelle-t-il automatiquement ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Non. Chaque abonnement est à durée fixe (1, 3 ou 12 mois). Vous devez renouveler manuellement quand il expire. Pas de prélèvement automatique.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Puis-je utiliser ProInsertion CI sur mobile ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Oui, le site est entièrement responsive. Vous pouvez aussi l'installer comme application sur votre téléphone (PWA) en ajoutant le site à l'écran d'accueil.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Que se passe-t-il si mon paiement n'est pas reconnu ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Vérifiez que l'identifiant de transaction est correct (copiez-collez depuis le SMS). Si le problème persiste, contactez-nous par e-mail avec une capture d'écran de votre SMS de confirmation.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Puis-je partager mon compte avec quelqu'un ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Non, les comptes sont personnels. Chaque utilisateur doit créer son propre compte.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Y a-t-il une période d'essai gratuite ?<span>▼</span>
+            </div>
+            <div class="faq-reponse">Le compte gratuit vous permet d'essayer les outils CV et lettres chaque jour, sans limite de durée, avant de passer Premium. Les informations sur les concours sont toujours gratuites.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="/js/layout.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/recherche.js"></script>
+    <script src="/js/api.js"></script>
+
+    <script src="/js/auth.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Offres et tarifs : réservés aux membres. Un visiteur voit une invitation
+        // à créer son compte (gratuit) à la place des prix.
+        if (!window.Auth?.estConnecte()) {
+          const sections = document.querySelectorAll("section");
+          sections.forEach((sec, i) => { if (i > 0) sec.style.display = "none"; });
+          const inv = document.createElement("section");
+          inv.style.cssText = "background: var(--gris-clair); padding: 64px 0; text-align: center";
+          inv.innerHTML = `<div class="container" style="max-width:680px;">
+            <h2 style="margin-bottom:10px;">Découvrez nos offres</h2>
+            <p style="color:var(--gris-texte);margin-bottom:24px;">Créez votre compte gratuit pour consulter nos offres, leurs tarifs et choisir celle qui vous convient.</p>
+            <a href="/auth/register.html?retour=/premium.html" class="btn btn--primaire btn--lg">Créer mon compte gratuit</a>
+            <a href="/auth/login.html?retour=/premium.html" class="btn btn--outline-vert btn--lg" style="margin-left:8px;">Se connecter</a></div>`;
+          sections[0].after(inv);
+          return;
+        }
+        // Bandeau si déjà Premium
+        const session = window.Auth?.getSession();
+        if (session?.premium) {
+          const div = document.getElementById("bandeau-deja-premium");
+          div.classList.remove("hidden");
+          if (session.premium_expire) {
+            document.getElementById("date-expiration").textContent = new Date(
+              session.premium_expire,
+            ).toLocaleDateString("fr-FR", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            });
+          }
+        }
+
+        // Bandeau raison (redirigé depuis une page Premium)
+        if (
+          new URLSearchParams(window.location.search).get("raison") ===
+          "premium-requis"
+        ) {
+          document.getElementById("bandeau-raison").classList.remove("hidden");
+        }
+
+        await chargerPlans();
+      });
+
+      async function chargerPlans() {
+        try {
+          const data = await window.API.Paiement.plans();
+          const plans = data.plans || [];
+          const grille = document.getElementById("plans-grille");
+
+          const AVANTAGES = [
+            "Utilisation illimitée des générateurs CV, lettres et documents",
+            "Analyse ATS de votre CV",
+            "Adaptation du CV à une offre d'emploi",
+            "Comparaison CV / offre d'emploi",
+            "Modèles de CV premium",
+            "Support prioritaire",
+          ];
+
+          const VEDETTE = 1; // 3 Mois = plan central
+
+          grille.innerHTML = plans
+            .map(
+              (p, i) => `
+      <div class="pricing-card ${i === VEDETTE ? "pricing-card--vedette" : ""}">
+        ${i === VEDETTE ? '<div class="pricing-card__badge">⭐ Le plus populaire</div>' : ""}
+        <div class="pricing-card__label">${p.label}</div>
+        <div class="pricing-card__prix">${p.montant.toLocaleString("fr-CI")}</div>
+        <div class="pricing-card__devise">FCFA · ${p.label.toLowerCase()}</div>
+        ${i === 2 ? '<div style="font-size:0.78rem;color:var(--vert);font-weight:700;margin-bottom:8px;">Économise 30% par rapport au mois</div>' : ""}
+        <ul class="pricing-card__liste">
+          ${AVANTAGES.map(
+            (a) => `
+            <li class="pricing-card__item">
+              <span class="pricing-card__check">✓</span>${a}
+            </li>`,
+          ).join("")}
+        </ul>
+        <a href="/paiement.html?plan=${encodeURIComponent(p.label)}"
+           class="btn btn--full ${i === VEDETTE ? "btn--orange" : "btn--primaire"}"
+           style="${i === VEDETTE ? "background:var(--gradient-orange);border:none;" : ""}">
+           Choisir ce plan →
+        </a>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--gris-texte);text-align:center;">
+          <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><img src="/assets/paiement/logo-wave.png" alt="" width="16" height="16" style="display:inline-block;width:16px;height:16px;border-radius:4px;">Wave</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><img src="/assets/paiement/logo-orange-money.png" alt="" width="16" height="16" style="display:inline-block;width:16px;height:16px;border-radius:4px;">Orange Money</span>
+          </div>
+          <div style="margin-top:4px;">✅ Activation après vérification</div>
+        </div>
+      </div>`,
+            )
+            .join("");
+        } catch {
+          document.getElementById("plans-grille").innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gris-texte);">
+        Impossible de charger les plans. <a href="#" onclick="location.reload()" style="color:var(--vert);">Réessayer</a>
+      </div>`;
+        }
+      }
+
+      function toggleFAQ(btn) {
+        const rep = btn.nextElementSibling;
+        const fleche = btn.querySelector("span");
+        const isOuvert = rep.classList.contains("ouvert");
+        document.querySelectorAll(".faq-reponse.ouvert").forEach((r) => {
+          r.classList.remove("ouvert");
+          r.previousElementSibling.querySelector("span").textContent = "▼";
+        });
+        if (!isOuvert) {
+          rep.classList.add("ouvert");
+          fleche.textContent = "▲";
+        }
+      }
+    </script>
+  </body>
+</html>

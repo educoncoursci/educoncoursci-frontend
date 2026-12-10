@@ -114,14 +114,14 @@ return false;
 return true;
 }
 
-// Redirige vers boutique si non Premium
+// Redirige vers la page Premium si non Premium
 function protegerPagePremium() {
 if (!estConnecte()) {
 window.location.href = "/auth/login.html";
 return false;
 }
 if (!estPremium()) {
-window.location.href = "/boutique.html?raison=premium-requis";
+window.location.href = "/premium.html?raison=premium-requis";
 return false;
 }
 return true;

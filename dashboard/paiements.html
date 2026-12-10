@@ -233,9 +233,9 @@
         <span class="abo-formule__nom">${echapper(pl.label)}</span>
         <span class="abo-formule__prix">${Number(pl.montant).toLocaleString("fr-FR")} <small>FCFA</small></span>
         <span class="abo-formule__go">Choisir →</span>
-      </a>`).join("") || '<a class="btn btn--primaire btn--sm" href="/boutique.html">Voir les formules</a>';
+      </a>`).join("") || '<a class="btn btn--primaire btn--sm" href="/premium.html">Voir les formules</a>';
         } catch {
-          document.getElementById("abo-formules").innerHTML = '<a class="btn btn--primaire btn--sm" href="/boutique.html">Voir les formules</a>';
+          document.getElementById("abo-formules").innerHTML = '<a class="btn btn--primaire btn--sm" href="/premium.html">Voir les formules</a>';
         }
 
         // Transactions
@@ -249,7 +249,7 @@
           <div class="empty-state__icone">💳</div>
           <div class="empty-state__titre">Aucune transaction</div>
           <p class="empty-state__texte">Vos paiements apparaîtront ici après votre premier abonnement.</p>
-          <a href="/boutique.html" class="btn btn--primaire btn--sm">Voir les plans</a>
+          <a href="/premium.html" class="btn btn--primaire btn--sm">Voir les plans</a>
         </div>`;
             return;
           }

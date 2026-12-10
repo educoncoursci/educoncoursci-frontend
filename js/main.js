@@ -675,7 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Assistance sociale", "aide sociale structures urgence assistance santé famille", "/assistance-sociale.html", "aide"],
     ["Communauté", "communauté entraide échanger membres", "/communaute.html", "utilisateurs"],
     ["Marketplace", "marketplace boutique vendre acheter", "/marketplace.html", "panier"],
-    ["Abonnement Premium", "premium abonnement payer wave orange money tarifs", "/boutique.html", "etoile"],
+    ["Abonnement Premium", "premium abonnement payer wave orange money tarifs", "/premium.html", "etoile"],
     ["Mon abonnement", "abonnement paiements factures expiration", "/dashboard/paiements.html", "paiement"],
     ["Mon profil", "profil compte informations mot de passe photo rappels", "/dashboard/profil.html", "utilisateurs"],
     ["Messages", "messages notifications boîte", "/dashboard/messages.html", "enveloppeFermee"],

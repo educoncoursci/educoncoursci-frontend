@@ -203,7 +203,7 @@
           const d = await appel("/offres/analyser", { method: "POST", body: fd });
           courante = { id: d.id, analyse: d.analyse };
           rendreResultats(d.analyse); chargerHistorique();
-        } catch (err) { afficherMessage(err.message, err.quota ? "info" : "erreur", err.quota ? "/boutique.html" : null); }
+        } catch (err) { afficherMessage(err.message, err.quota ? "info" : "erreur", err.quota ? "/premium.html" : null); }
         finally { $("btn-analyser").disabled = false; $("zone-attente").classList.add("hidden"); }
       }
 
@@ -276,7 +276,7 @@
           rendreComparaison(d.comparaison);
         } catch (err) {
           $("zone-comparaison").innerHTML = err.premiumRequis
-            ? `<div class="premium-note">⭐ La comparaison approfondie avec votre CV est réservée aux comptes Premium. <a href="/boutique.html" style="font-weight:700;">Découvrir Premium →</a></div>`
+            ? `<div class="premium-note">⭐ La comparaison approfondie avec votre CV est réservée aux comptes Premium. <a href="/premium.html" style="font-weight:700;">Découvrir Premium →</a></div>`
             : `<div style="background:#fef2f2;color:#991b1b;border-radius:12px;padding:14px 16px;font-size:.92rem;">${esc(err.message)}</div>`;
         } finally { $("btn-comparer").disabled = false; }
       }
