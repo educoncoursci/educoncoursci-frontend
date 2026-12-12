@@ -1,0 +1,377 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiements — Admin ProInsertion CI</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav
+      class="navbar"
+      style="
+        background: #0a1628;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <button
+          onclick="window.Auth?.deconnecter?.()"
+          class="btn btn--gris btn--sm"
+        >
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Transactions</div>
+              <div class="admin-topbar__sous" id="sub-paiements">
+                Chargement…
+              </div>
+            </div>
+          </div>
+
+          <!-- Paiements en attente de vérification -->
+          <div id="bandeau-attente" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff7ed;border:1px solid #fdba74;border-radius:14px;padding:14px 18px;margin-bottom:18px;">
+            <div><strong>⏳ Paiements en attente : <span data-nb>0</span></strong><div style="font-size:.85rem;color:#92400e;">Vérifiez d'abord la réception de l'argent sur votre compte marchand, puis validez ou rejetez.</div></div>
+            <button class="btn btn--primaire btn--sm" onclick="document.getElementById('fil-statut').value='attente';filtrerTx();document.getElementById('tbody-tx').scrollIntoView({behavior:'smooth'})">Voir les paiements en attente</button>
+          </div>
+
+          <!-- Stats rapides -->
+          <div
+            class="admin-stats"
+            style="margin-bottom: 24px"
+            id="stats-paiements"
+          ></div>
+
+          <!-- Filtres -->
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              margin-bottom: 20px;
+              flex-wrap: wrap;
+            "
+          >
+            <input
+              type="text"
+              id="rech-tx"
+              placeholder="🔍 Référence, utilisateur…"
+              oninput="filtrerTx()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                width: 240px;
+              "
+            />
+            <select
+              id="fil-moyen"
+              onchange="filtrerTx()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                background: var(--blanc);
+              "
+            >
+              <option value="">Tous moyens</option>
+              <option value="Wave"><span data-icone="vagues" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Wave CI</option>
+              <option value="Orange">🟠 Orange Money</option>
+              <option value="MTN">🟡 MTN Money</option>
+              <option value="Moov">🔵 Moov Money</option>
+              <option value="CinetPay">💳 CinetPay</option>
+            </select>
+            <select id="fil-statut" onchange="filtrerTx()" class="form-input" style="max-width:190px;">
+              <option value="">Tous statuts</option>
+              <option value="attente">⏳ En attente</option>
+              <option value="validé">✓ Validés</option>
+              <option value="échoué">✗ Rejetés</option>
+            </select>
+            <select
+              id="fil-plan"
+              onchange="filtrerTx()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                background: var(--blanc);
+              "
+            >
+              <option value="">Tous plans</option>
+              <option>1 Mois</option>
+              <option>3 Mois</option>
+              <option>12 Mois</option>
+            </select>
+          </div>
+
+          <!-- Tableau -->
+          <div class="admin-tableau-wrap">
+            <table class="admin-tableau">
+              <thead>
+                <tr>
+                  <th>Référence</th>
+                  <th>Utilisateur</th>
+                  <th>Plan</th>
+                  <th>Moyen</th>
+                  <th>Montant</th>
+                  <th>Date</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tx">
+                <tr>
+                  <td
+                    colspan="8"
+                    style="
+                      text-align: center;
+                      padding: 40px;
+                      color: var(--gris-texte);
+                    "
+                  >
+                    Chargement…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script>
+      let toutesTx = [];
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await charger();
+      });
+
+      async function charger() {
+        try {
+          const data = await window.API.Paiement.toutesTransactions({
+            limit: 1000,
+          });
+          toutesTx = data.transactions || [];
+
+          // Stats
+          document.getElementById("sub-paiements").textContent =
+            `${data.total ?? toutesTx.length} transactions${(data.total || 0) > toutesTx.length ? ` (les ${toutesTx.length} plus récentes affichées)` : ""} · Revenus totaux : ${(data.revenus_total || 0).toLocaleString("fr-CI")} FCFA`;
+
+          const parMoyen = (motCle) => toutesTx.filter((t) => t.moyen?.includes(motCle));
+          const revenus = (liste) => liste.reduce((s, t) => s + Number(t.montant || 0), 0);
+          const wave = parMoyen("Wave");
+          const orange = parMoyen("Orange");
+          const mtn = parMoyen("MTN");
+          const moov = parMoyen("Moov");
+          const cinetpay = parMoyen("CinetPay");
+
+          document.getElementById("stats-paiements").innerHTML = `
+      <div class="stat-card"><div><div class="stat-card__label">Revenus totaux</div><div class="stat-card__valeur">${(data.revenus_total || 0).toLocaleString("fr-CI")} F</div></div><div class="stat-card__icone">💰</div></div>
+      <div class="stat-card stat-card--bleu"><div><div class="stat-card__label">Ce mois</div><div class="stat-card__valeur">${(data.revenus_mois || 0).toLocaleString("fr-CI")} F</div></div><div class="stat-card__icone" style="background:rgba(0,158,226,0.1);">📅</div></div>
+      <div class="stat-card stat-card--orange"><div><div class="stat-card__label">Via Wave CI</div><div class="stat-card__valeur">${revenus(wave).toLocaleString("fr-CI")} F</div><div class="stat-card__sub">${wave.length} transactions</div></div><div class="stat-card__icone" style="background:rgba(0,158,226,0.1);">🌊</div></div>
+      <div class="stat-card stat-card--violet"><div><div class="stat-card__label">Via Orange Money</div><div class="stat-card__valeur">${revenus(orange).toLocaleString("fr-CI")} F</div><div class="stat-card__sub">${orange.length} transactions</div></div><div class="stat-card__icone" style="background:rgba(255,102,0,0.1);">🟠</div></div>
+      <div class="stat-card"><div><div class="stat-card__label">Via MTN Money</div><div class="stat-card__valeur">${revenus(mtn).toLocaleString("fr-CI")} F</div><div class="stat-card__sub">${mtn.length} transactions</div></div><div class="stat-card__icone" style="background:rgba(255,204,0,0.15);">🟡</div></div>
+      <div class="stat-card"><div><div class="stat-card__label">Via Moov Money</div><div class="stat-card__valeur">${revenus(moov).toLocaleString("fr-CI")} F</div><div class="stat-card__sub">${moov.length} transactions</div></div><div class="stat-card__icone" style="background:rgba(0,102,179,0.1);">🔵</div></div>
+      <div class="stat-card"><div><div class="stat-card__label">Via CinetPay</div><div class="stat-card__valeur">${revenus(cinetpay).toLocaleString("fr-CI")} F</div><div class="stat-card__sub">${cinetpay.length} transactions</div></div><div class="stat-card__icone" style="background:rgba(10,37,64,0.1);">💳</div></div>`;
+
+          const nbAttente = toutesTx.filter((t) => t.statut === "en attente" || t.statut === "à vérifier").length;
+          const bandeau = document.getElementById("bandeau-attente");
+          if (bandeau) {
+            bandeau.style.display = nbAttente ? "flex" : "none";
+            bandeau.querySelector("[data-nb]").textContent = nbAttente;
+          }
+          filtrerTx();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      function filtrerTx() {
+        const rech = document.getElementById("rech-tx").value.toLowerCase();
+        const moyen = document.getElementById("fil-moyen").value;
+        const plan = document.getElementById("fil-plan").value;
+        const statutFiltre = document.getElementById("fil-statut").value;
+        const liste = toutesTx.filter((t) => {
+          if (statutFiltre === "attente" && !(t.statut === "en attente" || t.statut === "à vérifier")) return false;
+          if (statutFiltre && statutFiltre !== "attente" && t.statut !== statutFiltre) return false;
+          if (
+            rech &&
+            !(t.tx_id || "").toLowerCase().includes(rech) &&
+            !(t.telephone || "").includes(rech) &&
+            !(t.email_client || "").toLowerCase().includes(rech) &&
+            !(t.reference || "").toLowerCase().includes(rech) &&
+            !(t.email || "").toLowerCase().includes(rech) &&
+            !(t.user_nom || "").toLowerCase().includes(rech)
+          )
+            return false;
+          if (moyen && !(t.moyen || "").includes(moyen)) return false;
+          if (plan && t.plan !== plan) return false;
+          return true;
+        });
+        const tbody = document.getElementById("tbody-tx");
+        if (liste.length === 0) {
+          window.paginer("tx", [], tbody, filtrerTx); tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gris-texte);">Aucune transaction</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = window.paginer("tx", liste, tbody, filtrerTx)
+          .map(
+            (t) => `
+    <tr>
+      <td style="font-family:monospace;font-size:0.8rem;color:var(--gris-texte);">${echapperHtml(t.tx_id || "—")}</td>
+      <td>
+        <div style="font-weight:700;font-size:0.88rem;">${echapperHtml(t.user_nom || "—")}</div>
+        <div style="font-size:0.75rem;color:var(--gris-texte);">${echapperHtml(t.email || "—")}</div>
+        ${t.telephone ? `<div style="font-size:0.75rem;color:var(--gris-texte);">📞 ${echapperHtml(t.telephone)}</div>` : ""}
+        ${t.email_client ? `<div style="font-size:0.75rem;color:var(--gris-texte);">✉️ ${echapperHtml(t.email_client)}</div>` : ""}
+        ${t.reference ? `<div style="font-size:0.72rem;color:var(--gris-texte);font-family:monospace;">N° ${echapperHtml(t.reference)}</div>` : ""}
+      </td>
+      <td><span class="badge badge--vert" style="font-size:0.72rem;">${echapperHtml(t.service || ("Premium " + (t.plan || "—")))}</span></td>
+      <td style="font-size:0.85rem;">${t.moyen?.includes("Wave") ? "🌊" : t.moyen?.includes("Orange") ? "🟠" : t.moyen?.includes("MTN") ? "🟡" : t.moyen?.includes("Moov") ? "🔵" : t.moyen?.includes("CinetPay") ? "💳" : "💰"} ${t.moyen || "—"}</td>
+      <td style="font-weight:900;font-size:0.95rem;">${Number(t.montant || 0).toLocaleString("fr-CI")} F</td>
+      <td style="font-size:0.8rem;color:var(--gris-texte);">${t.date ? new Date(t.date).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "—"}</td>
+      <td><span class="badge ${t.statut === "validé" ? "badge--vert" : t.statut === "en attente" ? "badge--orange" : t.statut === "à vérifier" ? "badge--violet" : "badge--rouge"}">${t.statut === "validé" ? "✓ Validé" : t.statut === "en attente" ? "⏳ En attente" : t.statut === "à vérifier" ? "⚠️ Montant à vérifier" : "✗ Échoué"}</span></td>
+      <td>
+        ${
+          t.statut === "en attente" || t.statut === "à vérifier"
+            ? `<div style="display:flex;gap:6px;">
+                 <button class="btn btn--vert btn--sm" onclick="validerTx(${t.id})">Valider</button>
+                 <button class="btn btn--gris btn--sm" onclick="rejeterTx(${t.id})">Rejeter</button>
+               </div>`
+            : t.statut === "validé" && t.email_client
+              ? `<button class="btn btn--gris btn--sm" onclick="renvoyerTx(${t.id})" title="Renvoyer le document par e-mail à ${echapperHtml(t.email_client)}">✉ Renvoyer</button>`
+              : `<span style="color:var(--gris-texte);font-size:0.8rem;">—</span>`
+        }
+      </td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      async function validerTx(id) {
+        if (!confirm("Confirmer la réception réelle de ce paiement et activer le Premium du client ?")) return;
+        try {
+          const data = await window.API.Paiement.validerTransaction(id);
+          window.afficherToast(data.message || "Transaction validée.", "succes");
+          await charger();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function renvoyerTx(id) {
+        if (!confirm("Renvoyer le document par e-mail au client ?")) return;
+        try {
+          const data = await window.API.Paiement.renvoyerDocuments(id);
+          window.afficherToast(data.message || "Document renvoyé.", "succes");
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function rejeterTx(id) {
+        if (!confirm("Rejeter cette transaction ? Le client ne sera pas activé.")) return;
+        try {
+          const data = await window.API.Paiement.rejeterTransaction(id);
+          window.afficherToast(data.message || "Transaction rejetée.", "succes");
+          await charger();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

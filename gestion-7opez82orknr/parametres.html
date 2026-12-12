@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <script src="/js/garde.js"></script>
+  <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres — Admin ProInsertion CI</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .param-section { background:var(--blanc);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;box-shadow:var(--ombre-sm); }
+    .param-titre   { font-weight:800;font-size:1rem;margin-bottom:18px;display:flex;align-items:center;gap:10px; }
+    .env-row       { display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gris-clair); }
+    .env-row:last-child { border:none; }
+    .env-key       { font-family:monospace;font-size:0.82rem;font-weight:700;color:var(--bleu);min-width:220px;flex-shrink:0; }
+    .env-statut    { display:inline-flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:700;padding:3px 10px;border-radius:20px; }
+    .env-ok        { background:#D1FAE5;color:#065F46; }
+    .env-missing   { background:#FEE2E2;color:#991B1B; }
+    .env-optional  { background:#EFF6FF;color:#1E40AF; }
+  </style>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+<body style="background:var(--gris-clair);">
+
+<nav class="navbar" style="background:#0A1628;border-bottom:1px solid rgba(255,255,255,0.08);">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" style="color:#fff;"><div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div><span style="color:#fff;">ProInsertion CI Admin</span></a>
+    <button onclick="window.Auth?.deconnecter?.()" class="btn btn--gris btn--sm">Déconnexion</button>
+  </div>
+</nav>
+
+<div style="padding-top:var(--navbar-h);">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+<main class="admin-contenu">
+  <div class="admin-topbar">
+    <div>
+      <div class="admin-topbar__titre"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Paramètres système</div>
+      <div class="admin-topbar__sous">Configuration du backend et des variables d'environnement</div>
+    </div>
+  </div>
+
+  <!-- Santé du backend -->
+  <div class="param-section">
+    <div class="param-titre">🟢 Santé du backend</div>
+    <div id="sante-backend">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="spinner" style="width:24px;height:24px;margin:0;"></div>
+        <span style="color:var(--gris-texte);">Vérification de la connexion…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variables d'environnement requises -->
+  <div class="param-section">
+    <div class="param-titre">🔑 Variables d'environnement Railway</div>
+    <p style="font-size:0.85rem;color:var(--gris-texte);margin-bottom:16px;">Ces variables doivent être configurées dans votre projet Railway → Settings → Variables.</p>
+    <div id="liste-env">
+            <div class="env-row">
+        <div class="env-key">PORT</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Port du serveur Express</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 3000</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">NODE_ENV</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Environnement (production/development)</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : production</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">FRONTEND_URL</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">URL du frontend Netlify</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : https://proinsertionci.org</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">DATABASE_URL</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">URL complète PostgreSQL (auto-générée par Railway)</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : postgresql://...</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">JWT_SECRET</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Clé de signature des tokens JWT</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : une_clé_secrète_longue</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">JWT_EXPIRES_IN</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Durée de validité des tokens</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 7d</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">ANTHROPIC_API_KEY</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Clé du service de génération de contenu</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : sk-ant-...</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">WAVE_NUMERO</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Numéro Wave CI marchand</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 07XXXXXXXX</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">OM_NUMERO</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Numéro Orange Money marchand</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 07XXXXXXXX</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">EMAIL_HOST</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Serveur SMTP pour les e-mails</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : smtp.gmail.com</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">EMAIL_PORT</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Port SMTP (587 pour TLS)</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 587</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">EMAIL_USER</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Adresse Gmail pour l'envoi</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : votre@gmail.com</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">EMAIL_PASS</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Mot de passe application Gmail</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : mot_de_passe_app</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">EMAIL_FROM</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Expéditeur affiché</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : ProInsertion CI &lt;contact@proinsertionci.org&gt;</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">ADMIN_EMAIL</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">E-mail du compte admin par défaut</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : votre@email.com</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">ADMIN_PASSWORD</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Mot de passe admin initial (change-le après connexion)</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : MotDePasseAdmin123!</div>
+        </div>
+        <span class="env-statut env-ok"><span data-icone="coche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Requis</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">MAX_FILE_SIZE_MB</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Taille max upload PDF en MB</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : 10</div>
+        </div>
+        <span class="env-statut env-optional">◎ Optionnel</span>
+      </div>
+      <div class="env-row">
+        <div class="env-key">UPLOAD_PATH</div>
+        <div style="flex:1;">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:2px;">Dossier de stockage des PDFs uploadés</div>
+          <div style="font-family:monospace;font-size:0.75rem;color:var(--gris-texte);">Exemple : ./uploads</div>
+        </div>
+        <span class="env-statut env-optional">◎ Optionnel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions de maintenance -->
+  <div class="param-section">
+    <div class="param-titre"><span data-icone="cle_outil" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Actions de maintenance</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+
+      <div style="background:var(--gris-clair);border-radius:12px;padding:18px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:8px;">⏰</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Rappels clôture</div>
+        <p style="font-size:0.8rem;color:var(--gris-texte);margin-bottom:12px;">Envoyez les rappels J-7, J-3, J-1 pour les concours qui ferment.</p>
+        <button onclick="lancerRappels()" id="btn-rappels" class="btn btn--outline-vert btn--sm btn--full">Lancer maintenant</button>
+      </div>
+
+      <div style="background:var(--gris-clair);border-radius:12px;padding:18px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:8px;"><span data-icone="telechargement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Export utilisateurs</div>
+        <p style="font-size:0.8rem;color:var(--gris-texte);margin-bottom:12px;">Téléchargez la liste complète des utilisateurs au format CSV.</p>
+        <button onclick="window.API.Admin.exportUsers();window.afficherToast('Export en cours…','succes')" class="btn btn--bleu btn--sm btn--full">Exporter CSV</button>
+      </div>
+
+      <div style="background:var(--gris-clair);border-radius:12px;padding:18px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:8px;"><span data-icone="actualiser" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Vérifier le backend</div>
+        <p style="font-size:0.8rem;color:var(--gris-texte);margin-bottom:12px;">Testez la connexion entre le frontend Netlify et le backend Railway.</p>
+        <button onclick="verifierConnexion()" class="btn btn--gris btn--sm btn--full">Tester la connexion</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Infos de déploiement -->
+  <div class="param-section">
+    <div class="param-titre"><span data-icone="fusee" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Infos de déploiement</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--gris-texte);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Frontend (Netlify)</div>
+        <div class="env-row" style="border:none;padding:6px 0;">
+          <div class="env-key" style="min-width:120px;">URL</div>
+          <div id="netlify-url" style="font-size:0.85rem;">—</div>
+        </div>
+        <div class="env-row" style="padding:6px 0;">
+          <div class="env-key" style="min-width:120px;">Pages HTML</div>
+          <div style="font-size:0.85rem;">28 pages</div>
+        </div>
+        <div class="env-row" style="padding:6px 0;border:none;">
+          <div class="env-key" style="min-width:120px;">Type</div>
+          <div style="font-size:0.85rem;">Site statique (HTML/CSS/JS vanilla)</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--gris-texte);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Backend</div>
+        <div class="env-row" style="border:none;padding:6px 0;">
+          <div class="env-key" style="min-width:120px;">URL API</div>
+          <div id="backend-url" style="font-size:0.85rem;word-break:break-all;">—</div>
+        </div>
+        <div class="env-row" style="padding:6px 0;">
+          <div class="env-key" style="min-width:120px;">Framework</div>
+          <div style="font-size:0.85rem;">Node.js + Express</div>
+        </div>
+        <div class="env-row" style="padding:6px 0;border:none;">
+          <div class="env-key" style="min-width:120px;">Base de données</div>
+          <div style="font-size:0.85rem;">PostgreSQL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compte admin -->
+  <div class="param-section">
+    <div class="param-titre"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Compte administrateur</div>
+    <div id="admin-info" style="font-size:0.9rem;color:var(--gris-texte);">Chargement…</div>
+    <div style="margin-top:16px;">
+      <a href="/dashboard/profil.html" class="btn btn--outline-vert btn--sm">Modifier mon profil →</a>
+    </div>
+  </div>
+
+</main>
+
+  </div>
+</div>
+
+<script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+
+<script src="/js/auth.js"></script>
+<script src="/js/admin-session.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!window.Auth?.protegerPageAdmin()) return;
+  const session = window.Auth.getSession();
+
+  // URL dynamiques
+  document.getElementById("netlify-url").textContent = window.location.origin;
+  document.getElementById("backend-url").textContent = window.API_URL || "—";
+
+  // Infos admin
+  document.getElementById("admin-info").innerHTML = `
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--gradient-vert);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;color:#fff;">${session.nom?.[0]?.toUpperCase()||"?"}</div>
+      <div>
+        <div style="font-weight:800;font-size:1rem;">${echapperHtml(session.nom||"—")}</div>
+        <div style="color:var(--gris-texte);font-size:0.88rem;">${echapperHtml(session.email||"—")}</div>
+        <span class="badge badge--rouge" style="margin-top:4px;">Admin</span>
+      </div>
+    </div>`;
+
+  await verifierConnexion();
+});
+
+async function verifierConnexion() {
+  const div = document.getElementById("sante-backend");
+  div.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><div class="spinner" style="width:20px;height:20px;margin:0;"></div><span style="color:var(--gris-texte);">Test en cours…</span></div>`;
+  try {
+    const debut = Date.now();
+    await window.API.Admin.stats();
+    const duree = Date.now() - debut;
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:12px;height:12px;border-radius:50%;background:var(--vert-clair);animation:pulse 2s infinite;"></div>
+          <span style="font-weight:700;color:var(--vert);">Backend opérationnel</span>
+        </div>
+        <span class="badge badge--vert">✓ PostgreSQL connecté</span>
+        <span class="badge badge--gris">Latence : ${duree}ms</span>
+        <span class="badge badge--gris">Node.js + Express</span>
+      </div>`;
+  } catch(err) {
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--rouge);"></div>
+        <span style="font-weight:700;color:var(--rouge);">Backend inaccessible</span>
+        <span style="font-size:0.85rem;color:var(--gris-texte);">${echapperHtml(err.message)}</span>
+      </div>
+      <div style="margin-top:10px;font-size:0.85rem;color:var(--gris-texte);">
+        Vérifiez que Railway est bien déployé et que les variables d'environnement sont configurées.
+      </div>`;
+  }
+}
+
+async function lancerRappels() {
+  const btn=document.getElementById("btn-rappels");
+  btn.classList.add("btn--chargement"); btn.disabled=true;
+  try {
+    const data = await window.API.Admin.envoyerRappels();
+    window.afficherToast(data.message||"Rappels envoyés.","succes");
+  } catch(err) { window.afficherToast(err.message,"erreur"); }
+  finally { btn.classList.remove("btn--chargement"); btn.disabled=false; }
+}
+</script>
+
+    <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

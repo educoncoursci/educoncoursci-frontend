@@ -1,0 +1,1205 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Concours — Admin ProInsertion CI</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav
+      class="navbar"
+      style="
+        background: #0a1628;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <button
+          onclick="window.Auth?.deconnecter?.()"
+          class="btn btn--gris btn--sm"
+        >
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Gestion des Concours</div>
+              <div class="admin-topbar__sous" id="compteur-conc">
+                Chargement…
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button
+                onclick="lancerReseeding()"
+                class="btn btn--gris"
+                id="btn-reseeder"
+                title="Créez les fiches de la bibliothèque de concours vérifiés qui n'existent pas encore (sans écraser ni dupliquer celles déjà présentes). Alternative à 'npm run concours:seed' — utile car le Shell n'est pas disponible sur le plan gratuit Render."
+              >
+                📚 Charger la bibliothèque de concours
+              </button>
+              <button onclick="filtrerVerification()" class="btn btn--gris" id="btn-a-verifier">
+                ⚠️ Dates à vérifier <span id="badge-a-verifier" class="hidden badge badge--orange" style="margin-left:4px;">0</span>
+              </button>
+              <button onclick="ouvrirModalSources()" class="btn btn--gris" id="btn-suggestions">
+                🔎 Sources & Suggestions <span id="badge-suggestions" class="hidden badge badge--rouge" style="margin-left:4px;">0</span>
+              </button>
+              <button
+                onclick="ouvrirAjout()"
+                class="btn btn--primaire"
+              >
+                + Ajouter un concours
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Sources & Suggestions (Lot 18) -->
+          <div id="modal-sources" class="modal hidden">
+            <div class="modal__contenu" style="max-width:640px;">
+              <div class="modal__header">
+                <h3>🔎 Détection automatique de concours</h3>
+                <button onclick="fermerModal('modal-sources')" class="modal__fermer">✕</button>
+              </div>
+              <div class="modal__corps">
+                <div style="display:flex;gap:8px;margin-bottom:16px;">
+                  <button id="onglet-suggestions" class="btn btn--vert btn--sm" onclick="changerOngletSources('suggestions')">À valider</button>
+                  <button id="onglet-sources" class="btn btn--gris btn--sm" onclick="changerOngletSources('sources')">Sources RSS</button>
+                  <button onclick="declencherDetectionManuelle()" class="btn btn--gris btn--sm" style="margin-left:auto;">⟳ Détecter maintenant</button>
+                </div>
+
+                <div id="zone-suggestions">
+                  <p style="font-size:0.82rem;color:var(--gris-texte);margin-bottom:12px;">
+                    Concours potentiels détectés dans les flux d'actualités. Rien n'est jamais publié automatiquement — vérifiez et complétez les infos avant d'approuver.
+                  </p>
+                  <div id="liste-suggestions"><p style="text-align:center;color:var(--gris-texte);padding:20px;">Chargement…</p></div>
+                </div>
+
+                <div id="zone-sources" class="hidden">
+                  <div style="display:flex;gap:8px;margin-bottom:14px;">
+                    <input id="source-nom" placeholder="Nom (ex: Ministère Fonction Publique)" class="form-input" style="flex:1;">
+                    <input id="source-url" placeholder="URL du flux RSS" class="form-input" style="flex:1;">
+                    <button onclick="ajouterSource()" class="btn btn--vert btn--sm">+ Ajouter</button>
+                  </div>
+                  <div id="liste-sources"><p style="text-align:center;color:var(--gris-texte);padding:20px;">Chargement…</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              margin-bottom: 20px;
+              flex-wrap: wrap;
+            "
+          >
+            <input
+              type="text"
+              id="rech-conc"
+              placeholder="🔍 Rechercher…"
+              oninput="filtrerConcours()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                width: 220px;
+              "
+            />
+            <select
+              id="fil-statut-conc"
+              onchange="filtrerConcours()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                background: var(--blanc);
+              "
+            >
+              <option value="">Tous les statuts</option>
+              <option value="ouvert">🔴 En cours</option>
+              <option value="à venir">🔵 À venir</option>
+              <option value="fermé">⚫ Clôturé</option>
+              <option value="en attente de résultats">⏳ En attente de résultats</option>
+              <option value="résultats">🏆 Résultats publiés</option>
+              <option value="suspendu">🔴 Suspendu</option>
+              <option value="annulé">🔴 Annulé</option>
+              <option value="archives">🗄️ Archivés</option>
+              <option value="information non confirmée">❔ Information non confirmée</option>
+            </select>
+            <select
+              id="fil-verif-conc"
+              onchange="filtrerConcours()"
+              style="
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+                background: var(--blanc);
+              "
+            >
+              <option value="">Dates : tout afficher</option>
+              <option value="false">⚠️ À vérifier seulement</option>
+            </select>
+          </div>
+
+          <div class="admin-tableau-wrap">
+            <table class="admin-tableau">
+              <thead>
+                <tr>
+                  <th>Titre</th>
+                  <th>Organisme</th>
+                  <th>Catégorie</th>
+                  <th>Statut</th>
+                  <th>Clôture</th>
+                  <th>Places</th>
+                  <th>Accès</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-conc">
+                <tr>
+                  <td
+                    colspan="8"
+                    style="
+                      text-align: center;
+                      padding: 40px;
+                      color: var(--gris-texte);
+                    "
+                  >
+                    Chargement…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal Ajout / Modification -->
+
+    <div class="modal-overlay" id="modal-add-concours">
+      <div class="modal" style="max-width: 640px">
+        <div class="modal__header">
+          <div class="modal__titre" id="modal-conc-titre">
+            <span data-icone="plus" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Ajouter un concours
+          </div>
+          <button
+            class="modal__fermer"
+            onclick="fermerModal('modal-add-concours')"
+          >
+            <span data-icone="croix" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span>
+          </button>
+        </div>
+        <div class="modal__corps">
+          <div class="form-groupe">
+            <label class="form-label">Titre <span>*</span></label
+            ><input
+              type="text"
+              id="conc-titre"
+              class="form-input"
+              placeholder="Ex: Concours de la Fonction Publique 2026"
+            />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Organisme <span>*</span></label>
+              <input
+                type="text"
+                id="conc-organisme"
+                class="form-input"
+                placeholder="Ex: Fonction Publique"
+              />
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Catégorie <span>*</span></label>
+              <input
+                type="text"
+                id="conc-categorie"
+                class="form-input"
+                placeholder="Ex: Administration, Sécurité, Enseignement…"
+              />
+            </div>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Structure organisatrice</label>
+            <select id="conc-structure" class="form-input">
+              <option value="">— Non renseigné —</option>
+            </select>
+            <div style="font-size:0.78rem;color:var(--gris-texte);margin-top:4px;">
+              Géré depuis <a href="referentiels.html">Référentiels</a>. Optionnel — n'affecte pas le champ Organisme ci-dessus.
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Matières de composition</label>
+              <select id="conc-matieres" class="form-input" multiple size="4"></select>
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Diplômes acceptés</label>
+              <select id="conc-diplomes" class="form-input" multiple size="4"></select>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Statut <span>*</span></label>
+              <select id="conc-statut" class="form-input" onchange="surSelectionStatutManuel()">
+                <option value="ouvert">🟢 En cours</option>
+                <option value="à venir">🔵 À venir</option>
+                <option value="fermé">⚫ Clôturé</option>
+                <option value="en attente de résultats">⏳ En attente de résultats</option>
+                <option value="résultats">🏆 Résultats publiés</option>
+                <option value="information non confirmée">🟡 Date non définie</option>
+                <option value="suspendu">🔴 Suspendu</option>
+                <option value="annulé">🔴 Annulé</option>
+              </select>
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Niveau requis</label>
+              <select id="conc-niveau" class="form-input">
+                <option value="">—</option>
+                <option value="CEPE">CEPE</option>
+                <option value="BEPC">BEPC</option>
+                <option value="BAC">BAC</option>
+                <option value="BAC+2">BAC+2</option>
+                <option value="Licence">Licence</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Date d'ouverture</label>
+              <input type="date" id="conc-ouverture" class="form-input" />
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Date de clôture</label>
+              <input type="date" id="conc-cloture" class="form-input" />
+            </div>
+          </div>
+          <div class="form-groupe" style="margin-top:-6px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.85rem;">
+              <input type="checkbox" id="conc-statut-auto" checked style="accent-color:var(--vert);" />
+              🔄 Statut recalculé automatiquement chaque nuit selon ces dates (recommandé — décochez uniquement pour un cas particulier, ex : report géré manuellement)
+            </label>
+          </div>
+          <div class="form-groupe" style="margin-top:-6px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.85rem;">
+              <input type="checkbox" id="conc-date-verifiee" checked style="accent-color:var(--vert);" />
+              ✅ Dates vérifiées contre un communiqué officiel (décoche si ce sont des dates indicatives à confirmer)
+            </label>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Âge minimum</label>
+              <input type="number" id="conc-age-min" class="form-input" placeholder="Ex: 18" min="0" max="80" />
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Âge maximum</label>
+              <input type="number" id="conc-age-max" class="form-input" placeholder="Ex: 35" min="0" max="80" />
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Sexe requis</label>
+              <select id="conc-sexe" class="form-input">
+                <option value="tous">Tous</option>
+                <option value="hommes">Hommes uniquement</option>
+                <option value="femmes">Femmes uniquement</option>
+              </select>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--gris-texte);margin-top:-6px;margin-bottom:6px;">
+            Ces critères alimentent le <a href="/eligibilite.html" target="_blank" rel="noopener">moteur d'éligibilité</a>. Laisse vide si non applicable — un concours sans critère reste ouvert à tous.
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Frais d'inscription (FCFA)</label>
+              <input
+                type="number"
+                id="conc-frais"
+                class="form-input"
+                placeholder="Laisser vide si montant inconnu/variable"
+                min="0"
+              />
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--gris-texte);margin-top:6px;cursor:pointer;">
+                <input type="checkbox" id="conc-frais-raz" style="accent-color:var(--vert);" />
+                Remettre ce montant à "inconnu" (efface un montant déjà enregistré)
+              </label>
+              <div style="font-size:0.78rem;color:var(--gris-texte);margin-top:4px;">
+                0 = gratuit confirmé. Vide = montant inconnu ou variable (utilise le détail ci-dessous).
+              </div>
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Places disponibles</label>
+              <input
+                type="number"
+                id="conc-places"
+                class="form-input"
+                placeholder="Ex: 600"
+                min="0"
+              />
+            </div>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Détail des frais (facultatif)</label>
+            <textarea
+              id="conc-frais-detail"
+              class="form-textarea"
+              placeholder="Ex : Frais de visite médicale : 33 000 FCFA&#10;Frais d'inscription : 12 500 FCFA&#10;Total obligatoire : 45 500 FCFA"
+              rows="3"
+            ></textarea>
+            <div style="font-size:0.78rem;color:var(--gris-texte);margin-top:4px;">
+              Décomposition affichée sur la fiche détail du concours. Une ligne par poste de frais. N'indique jamais un montant estimé — laisse vide si non confirmé officiellement.
+            </div>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Conditions de candidature</label>
+            <textarea
+              id="conc-conditions"
+              class="form-textarea"
+              placeholder="Conditions à remplir pour candidater…"
+              rows="2"
+            ></textarea>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Pièces à fournir</label>
+            <input
+              type="text"
+              id="conc-pieces"
+              class="form-input"
+              placeholder="Séparées par des virgules : CNI, Extrait de naissance, CV…"
+            />
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Centres de composition</label>
+            <input
+              type="text"
+              id="conc-centres"
+              class="form-input"
+              placeholder="Séparés par des virgules : Abidjan, Bouaké, Yamoussoukro…"
+            />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Couleur (badge)</label>
+              <input
+                type="color"
+                id="conc-couleur"
+                class="form-input"
+                value="#1A6B3C"
+                style="height: 42px; padding: 4px"
+              />
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--gris-bordure);margin:18px 0;" />
+          <div style="font-weight:700;margin-bottom:10px;">🗓️ Calendrier, source et vérification <span style="font-weight:400;color:var(--gris-texte);font-size:0.8rem;">(rien n'est inventé : un champ vide s'affiche « Non communiqué »)</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-groupe"><label class="form-label">Date de composition</label><input type="date" id="conc-composition" class="form-input" /></div>
+            <div class="form-groupe"><label class="form-label">Date des résultats</label><input type="date" id="conc-date-resultats" class="form-input" /></div>
+          </div>
+          <div class="form-groupe"><label class="form-label">Lien officiel (inscription / site de l'organisme)</label><input type="url" id="conc-lien" class="form-input" placeholder="https://…" /></div>
+          <div class="form-groupe"><label class="form-label">Procédure d'inscription</label><textarea id="conc-procedure" class="form-textarea" rows="3" placeholder="Étapes pour s'inscrire, où déposer le dossier…"></textarea></div>
+          <div class="form-groupe"><label class="form-label">Conseils</label><textarea id="conc-conseils" class="form-textarea" rows="3"></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-groupe"><label class="form-label">Source de l'information</label><input type="text" id="conc-source-info" class="form-input" placeholder="Ex : Communiqué du ministère du 12/10/2026" /></div>
+            <div class="form-groupe"><label class="form-label">Lien de la source officielle (obligatoire pour publier)</label><input type="url" id="conc-source-url" class="form-input" placeholder="https://…" /></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-groupe"><label class="form-label">Dernière vérification</label><input type="date" id="conc-verifie-le" class="form-input" /></div>
+            <div class="form-groupe"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.88rem;margin-top:30px;"><input type="checkbox" id="conc-archive" style="accent-color:var(--vert);" /> 🗄️ Archiver (reste consultable, masqué des listes courantes)</label></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--gris-bordure);margin:18px 0;" />
+          <div style="font-weight:700;margin-bottom:10px;">📄 Fiche enrichie <span style="font-weight:400;color:var(--gris-texte);font-size:0.8rem;">(tout est optionnel — les sections vides restent masquées sur la fiche publique)</span></div>
+
+          <div class="form-groupe">
+            <label class="form-label">Historique du concours</label>
+            <textarea
+              id="conc-historique"
+              class="form-textarea"
+              placeholder="Contexte, création, évolutions marquantes du concours…"
+              rows="2"
+            ></textarea>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+            <div class="form-groupe">
+              <label class="form-label">Salaire</label>
+              <input
+                type="text"
+                id="conc-salaire"
+                class="form-input"
+                placeholder="Ex: Grille indiciaire catégorie B, ~150 000 F/mois"
+              />
+            </div>
+            <div class="form-groupe">
+              <label class="form-label">Adresse (pour la carte)</label>
+              <input
+                type="text"
+                id="conc-adresse"
+                class="form-input"
+                placeholder="Ex: ENA, Cocody, Abidjan"
+              />
+            </div>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Débouchés</label>
+            <textarea
+              id="conc-debouches"
+              class="form-textarea"
+              placeholder="Postes/carrières accessibles après ce concours…"
+              rows="2"
+            ></textarea>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">Communiqués officiels</label>
+            <textarea
+              id="conc-communiques"
+              class="form-textarea"
+              placeholder="Un par ligne — Titre | URL | Date (Date optionnelle). Ex: Report de la date d'épreuve | https://... | 12/03/2026"
+              rows="2"
+            ></textarea>
+          </div>
+          <div class="form-groupe">
+            <label class="form-label">FAQ spécifique à ce concours</label>
+            <textarea
+              id="conc-faq"
+              class="form-textarea"
+              placeholder="Une par ligne — Question | Réponse. Ex: Peut-on composer dans une autre ville ? | Oui, sous réserve de disponibilité du centre."
+              rows="3"
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal__pied">
+          <button
+            onclick="fermerModal('modal-add-concours')"
+            class="btn btn--gris"
+          >
+            Annuler
+          </button>
+          <button
+            onclick="sauvegarderConcours()"
+            class="btn btn--primaire"
+            id="btn-save-conc"
+          >
+            <span data-icone="disquette" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Sauvegarder
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script>
+      let tousConcoursAdmin = [];
+      let publicationParId = {}; // id → { rubrique, raison } (même règle que le site public)
+      let editConcId = null;
+
+      const STATUT_EMOJI_ADMIN = {
+        ouvert: "🟢",
+        "à venir": "🔵",
+        fermé: "⚫",
+        "en attente de résultats": "⏳",
+        résultats: "🏆",
+        suspendu: "🔴",
+        annulé: "🔴",
+        "information non confirmée": "🟡",
+      };
+      const STATUT_LABEL_ADMIN = {
+        ouvert: "En cours",
+        "à venir": "À venir",
+        fermé: "Clôturé",
+        "en attente de résultats": "En attente de résultats",
+        résultats: "Résultats publiés",
+        suspendu: "Suspendu",
+        annulé: "Annulé",
+        "information non confirmée": "Information non confirmée",
+      };
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await Promise.all([charger(), chargerReferentielsPourFormulaire()]);
+      });
+
+      let structuresDispo = [];
+      let matieresDispo = [];
+      let diplomesDispo = [];
+
+      async function chargerReferentielsPourFormulaire() {
+        try {
+          const [{ structures }, { matieres }, { diplomes }] = await Promise.all([
+            window.API.Referentiels.structures(),
+            window.API.Referentiels.matieres(),
+            window.API.Referentiels.diplomes(),
+          ]);
+          structuresDispo = structures;
+          matieresDispo = matieres;
+          diplomesDispo = diplomes;
+
+          const selStructure = document.getElementById("conc-structure");
+          selStructure.innerHTML =
+            '<option value="">— Non renseigné —</option>' +
+            structures.map((s) => `<option value="${s.id}">${echapperHtml(s.nom)}${s.sigle ? ` (${echapperHtml(s.sigle)})` : ""}</option>`).join("");
+
+          document.getElementById("conc-matieres").innerHTML = matieres
+            .map((m) => `<option value="${m.id}">${echapperHtml(m.nom)}</option>`).join("");
+
+          document.getElementById("conc-diplomes").innerHTML = diplomes
+            .map((d) => `<option value="${d.id}">${echapperHtml(d.nom)}</option>`).join("");
+        } catch (err) {
+          // Pas bloquant pour le reste de la page — les champs resteront simplement vides
+          console.error("Erreur chargement référentiels :", err.message);
+        }
+      }
+
+      async function charger() {
+        try {
+          const data = await window.API.Concours.liste({ limit: 500, archive: "tous" });
+          tousConcoursAdmin = data.concours || [];
+          try {
+            const rap = await window.API.Concours.rapportPublication();
+            publicationParId = Object.fromEntries((rap.concours || []).map((x) => [x.id, x]));
+          } catch { publicationParId = {}; }
+          mettreAJourBadgeAVerifier();
+          filtrerConcours();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      function filtrerConcours() {
+        const rech = document.getElementById("rech-conc").value.toLowerCase();
+        const statut = document.getElementById("fil-statut-conc").value;
+        const verif = document.getElementById("fil-verif-conc").value;
+        const liste = tousConcoursAdmin.filter((c) => {
+          if (
+            rech &&
+            !c.titre.toLowerCase().includes(rech) &&
+            !(c.organisme || "").toLowerCase().includes(rech)
+          )
+            return false;
+          if (statut === "archives") { if (!c.archive) return false; }
+          else if (statut && c.statut !== statut) return false;
+          if (verif === "false" && c.date_verifiee !== false) return false;
+          return true;
+        });
+        document.getElementById("compteur-conc").textContent =
+          `${liste.length} / ${tousConcoursAdmin.length} concours`;
+        const tbody = document.getElementById("tbody-conc");
+        if (liste.length === 0) {
+          window.paginer("conc", [], tbody, filtrerConcours); tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gris-texte);">Aucun résultat</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = window.paginer("conc", liste, tbody, filtrerConcours)
+          .map(
+            (c) => `
+    <tr>
+      <td style="font-weight:700;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${echapperHtml(c.titre)}</td>
+      <td style="font-size:0.85rem;">${echapperHtml(c.organisme || "—")}</td>
+      <td><span class="badge badge--violet" style="font-size:0.7rem;">${echapperHtml(c.categorie || "—")}</span></td>
+      <td style="font-size:0.82rem;">${STATUT_EMOJI_ADMIN[c.statut] || "📋"} ${STATUT_LABEL_ADMIN[c.statut] || c.statut || "—"}
+        ${badgePublication(c.id)}</td>
+      <td style="font-size:0.82rem;">
+        ${c.cloture || "—"}
+        ${c.date_verifiee === false ? '<span title="Date indicative — à vérifier contre un communiqué officiel" style="color:var(--orange);cursor:help;margin-left:4px;">⚠️</span>' : ""}
+      </td>
+      <td style="font-size:0.85rem;">${c.places || "—"}</td>
+      <td><span class="badge badge--gratuit" style="font-size:0.7rem;">🆓</span></td>
+      <td><div class="admin-tableau__actions">
+        <button class="admin-tableau__btn admin-tableau__btn--edit" onclick="editer(${c.id})" title="Modifier">✏️</button>
+        ${c.statut !== "résultats" && c.statut !== "annulé" ? `<button class="admin-tableau__btn" onclick="actionRapideConcours(${c.id},'resultats')" title="Publier les résultats">🏆</button>` : ""}
+        <button class="admin-tableau__btn" onclick="actionRapideConcours(${c.id},'archive')" title="${c.archive ? "Désarchiver" : "Archiver"}">${c.archive ? "📤" : "🗄️"}</button>
+        <button class="admin-tableau__btn admin-tableau__btn--danger" onclick="supprimer(${c.id},${echapperHtml(JSON.stringify((c.titre || "")))})">🗑️</button>
+      </div></td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      // ── Publication sur le site public (onglets « en cours » / « à venir ») ──
+      function badgePublication(id) {
+        const p = publicationParId[id];
+        if (!p) return "";
+        if (p.rubrique === "en_cours") return '<div><span class="badge badge--vert" style="font-size:0.68rem;">Publié : en cours</span></div>';
+        if (p.rubrique === "a_venir") return '<div><span class="badge badge--bleu" style="font-size:0.68rem;">Publié : à venir</span></div>';
+        if (p.rubrique === "termine") return '<div><span class="badge badge--gris" style="font-size:0.68rem;">Terminé (non affiché)</span></div>';
+        return `<div><span class="badge badge--orange" style="font-size:0.68rem;" title="${echapperHtml(p.raison || "")}">Non publié : ${echapperHtml(p.raison || "")}</span></div>`;
+      }
+
+      // ── Badge et raccourci "Dates à vérifier" ────────────────────
+      function mettreAJourBadgeAVerifier() {
+        const nb = tousConcoursAdmin.filter((c) => c.date_verifiee === false).length;
+        const badge = document.getElementById("badge-a-verifier");
+        if (nb > 0) {
+          badge.textContent = nb;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      // Bascule le filtre "À vérifier seulement" en un clic depuis le
+      // bouton d'en-tête, sans avoir à ouvrir le menu déroulant.
+      async function lancerReseeding() {
+        if (!confirm("Charger la bibliothèque de concours vérifiés ? Les fiches déjà présentes ne seront ni dupliquées ni écrasées — seules les nouvelles seront créées.")) return;
+        const btn = document.getElementById("btn-reseeder");
+        const texteOriginal = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "⏳ Chargement en cours…";
+        try {
+          const resume = await window.API.Concours.reseeder();
+          window.afficherToast(resume.message, "succes");
+          if (resume.erreurs && resume.erreurs.length) {
+            console.warn("Erreurs lors de l'ensemencement :", resume.erreurs);
+            window.afficherToast(`${resume.erreurs.length} fiche(s) en erreur — voir la console.`, "warn");
+          }
+          await charger();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = texteOriginal;
+        }
+      }
+
+      function filtrerVerification() {
+        const select = document.getElementById("fil-verif-conc");
+        select.value = select.value === "false" ? "" : "false";
+        filtrerConcours();
+      }
+
+      // "suspendu" et "résultats" sont des statuts intrinsèquement
+      // manuels (jamais déductibles d'une date) — si l'admin en choisit
+      // un alors que "calcul automatique" est encore coché, le prochain
+      // recalcul nocturne (concoursStatutScheduler.js) écraserait
+      // silencieusement ce choix. On décoche donc automatiquement la
+      // case, avec un avertissement visible plutôt qu'une action
+      // silencieuse que l'admin ne remarquerait pas.
+      function surSelectionStatutManuel() {
+        const statut = document.getElementById("conc-statut").value;
+        const caseAuto = document.getElementById("conc-statut-auto");
+        if ((statut === "suspendu" || statut === "résultats" || statut === "annulé") && caseAuto.checked) {
+          caseAuto.checked = false;
+          window.afficherToast?.(
+            '"Calcul automatique" a été décoché — ce statut est manuel et ne doit pas être recalculé par date.',
+            "info",
+          );
+        }
+      }
+
+      // Actions rapides : publier les résultats / archiver, répercutées immédiatement
+      async function actionRapideConcours(id, action) {
+        const c = tousConcoursAdmin.find((x) => x.id === id);
+        if (!c) return;
+        const corps = action === "resultats" ? { statut: "résultats", statutAuto: false } : { archive: !c.archive };
+        if (action === "resultats" && !confirm(`Publier les résultats de « ${c.titre} » ?`)) return;
+        try {
+          await window.API.Concours.modifier(id, corps);
+          window.afficherToast(action === "resultats" ? "Résultats publiés." : c.archive ? "Concours désarchivé." : "Concours archivé.", "succes");
+          await charger();
+        } catch (err) { window.afficherToast(err.message || "Action impossible.", "erreur"); }
+      }
+
+      function ouvrirAjout() {
+        editConcId = null;
+        document.getElementById("modal-conc-titre").innerHTML =
+          '<span data-icone="plus" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Ajouter un concours';
+        document.getElementById("conc-titre").value = "";
+        document.getElementById("conc-organisme").value = "";
+        document.getElementById("conc-categorie").value = "";
+        document.getElementById("conc-statut").value = "ouvert";
+        document.getElementById("conc-statut-auto").checked = true;
+        document.getElementById("conc-date-verifiee").checked = true;
+        document.getElementById("conc-frais").value = "";
+        document.getElementById("conc-frais-raz").checked = false;
+        document.getElementById("conc-frais-detail").value = "";
+        document.getElementById("conc-niveau").value = "";
+        document.getElementById("conc-ouverture").value = "";
+        document.getElementById("conc-cloture").value = "";
+        document.getElementById("conc-places").value = "";
+        document.getElementById("conc-conditions").value = "";
+        document.getElementById("conc-pieces").value = "";
+        document.getElementById("conc-centres").value = "";
+        document.getElementById("conc-couleur").value = "#1A6B3C";
+        document.getElementById("conc-structure").value = "";
+        document.getElementById("conc-age-min").value = "";
+        document.getElementById("conc-age-max").value = "";
+        document.getElementById("conc-sexe").value = "tous";
+        for (const id of ["conc-composition", "conc-date-resultats", "conc-lien", "conc-procedure", "conc-conseils", "conc-source-info", "conc-source-url", "conc-verifie-le"]) document.getElementById(id).value = "";
+        document.getElementById("conc-archive").checked = false;
+        document.getElementById("conc-historique").value = "";
+        document.getElementById("conc-salaire").value = "";
+        document.getElementById("conc-adresse").value = "";
+        document.getElementById("conc-debouches").value = "";
+        document.getElementById("conc-communiques").value = "";
+        document.getElementById("conc-faq").value = "";
+        deselectionnerTout("conc-matieres");
+        deselectionnerTout("conc-diplomes");
+        ouvrirModal("modal-add-concours");
+      }
+
+      // ── Lot 7 : encodage/décodage des listes "objets" en texte lisible ──
+      // Format : une entrée par ligne, champs séparés par " | ".
+      function texteVersCommuniques(texte) {
+        return texte
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => {
+            const [titre, url, date] = l.split("|").map((s) => (s || "").trim());
+            return { titre: titre || "", url: url || "", date: date || "" };
+          })
+          .filter((c) => c.titre);
+      }
+      function communiquesVersTexte(liste) {
+        if (!Array.isArray(liste)) return "";
+        return liste
+          .map((c) => [c.titre, c.url, c.date].filter(Boolean).join(" | "))
+          .join("\n");
+      }
+      function texteVersFaq(texte) {
+        return texte
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => {
+            const [question, ...reste] = l.split("|");
+            return {
+              question: (question || "").trim(),
+              reponse: reste.join("|").trim(),
+            };
+          })
+          .filter((f) => f.question && f.reponse);
+      }
+      function faqVersTexte(liste) {
+        if (!Array.isArray(liste)) return "";
+        return liste.map((f) => `${f.question} | ${f.reponse}`).join("\n");
+      }
+
+      function deselectionnerTout(selectId) {
+        const sel = document.getElementById(selectId);
+        Array.from(sel.options).forEach((o) => (o.selected = false));
+      }
+
+      async function editer(id) {
+        const c = tousConcoursAdmin.find((x) => x.id === id);
+        if (!c) return;
+        editConcId = id;
+        document.getElementById("modal-conc-titre").innerHTML =
+          '<span data-icone="crayon" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Modifier le concours';
+        document.getElementById("conc-titre").value = c.titre || "";
+        document.getElementById("conc-organisme").value = c.organisme || "";
+        document.getElementById("conc-categorie").value = c.categorie || "";
+        document.getElementById("conc-statut").value = c.statut || "ouvert";
+        document.getElementById("conc-statut-auto").checked = c.statut_auto !== false;
+        document.getElementById("conc-date-verifiee").checked = c.date_verifiee !== false;
+        document.getElementById("conc-niveau").value = c.niveau || "";
+        // c.ouverture/c.cloture sont maintenant du texte formaté en
+        // français ("15 janvier 2026", généré par formaterDateFr() côté
+        // modèle) — inutilisable tel quel dans un <input type="date">.
+        // On préfilit depuis les vraies colonnes date_ouverture/date_cloture.
+        document.getElementById("conc-ouverture").value = c.date_ouverture
+          ? String(c.date_ouverture).slice(0, 10)
+          : "";
+        document.getElementById("conc-cloture").value = c.date_cloture
+          ? String(c.date_cloture).slice(0, 10)
+          : "";
+        document.getElementById("conc-frais").value = c.frais != null ? c.frais : "";
+        document.getElementById("conc-frais-raz").checked = false;
+        document.getElementById("conc-frais-detail").value = c.frais_detail || "";
+        document.getElementById("conc-places").value = c.places || "";
+        document.getElementById("conc-conditions").value = c.conditions || "";
+        document.getElementById("conc-pieces").value = Array.isArray(
+          c.pieces,
+        )
+          ? c.pieces.join(", ")
+          : "";
+        document.getElementById("conc-centres").value = Array.isArray(
+          c.centres,
+        )
+          ? c.centres.join(", ")
+          : "";
+        document.getElementById("conc-couleur").value = c.couleur || "#1A6B3C";
+        document.getElementById("conc-structure").value = "";
+        document.getElementById("conc-age-min").value = "";
+        document.getElementById("conc-age-max").value = "";
+        document.getElementById("conc-sexe").value = "tous";
+        document.getElementById("conc-composition").value = c.date_composition || "";
+        document.getElementById("conc-date-resultats").value = c.date_resultats || "";
+        document.getElementById("conc-lien").value = c.lien_officiel || "";
+        document.getElementById("conc-procedure").value = c.procedure_inscription || "";
+        document.getElementById("conc-conseils").value = c.conseils || "";
+        document.getElementById("conc-source-info").value = c.source_info || "";
+        document.getElementById("conc-source-url").value = c.source_url || "";
+        document.getElementById("conc-verifie-le").value = c.verifie_le || "";
+        document.getElementById("conc-archive").checked = !!c.archive;
+        document.getElementById("conc-historique").value = c.historique || "";
+        document.getElementById("conc-salaire").value = c.salaire || "";
+        document.getElementById("conc-adresse").value = c.adresse || "";
+        document.getElementById("conc-debouches").value = c.debouches || "";
+        document.getElementById("conc-communiques").value = communiquesVersTexte(c.communiques);
+        document.getElementById("conc-faq").value = faqVersTexte(c.faq);
+        deselectionnerTout("conc-matieres");
+        deselectionnerTout("conc-diplomes");
+        ouvrirModal("modal-add-concours");
+
+        // Charge les relations (structure/matières/diplômes) en tâche de fond
+        // sans bloquer l'ouverture du modal — c'est de l'enrichissement, pas
+        // du contenu critique pour éditer les champs de base.
+        try {
+          const { concours: enrichi } = await window.API.Concours.detail(id);
+          if (editConcId !== id) return; // le modal a changé entretemps
+          document.getElementById("conc-structure").value = enrichi.structure_id || "";
+          document.getElementById("conc-age-min").value = enrichi.age_min ?? "";
+          document.getElementById("conc-age-max").value = enrichi.age_max ?? "";
+          document.getElementById("conc-sexe").value = enrichi.sexe || "tous";
+          const idsMatieres = (enrichi.matieres || []).map((m) => String(m.id));
+          const idsDiplomes = (enrichi.diplomes || []).map((d) => String(d.id));
+          Array.from(document.getElementById("conc-matieres").options).forEach(
+            (o) => (o.selected = idsMatieres.includes(o.value)),
+          );
+          Array.from(document.getElementById("conc-diplomes").options).forEach(
+            (o) => (o.selected = idsDiplomes.includes(o.value)),
+          );
+        } catch (err) {
+          console.error("Erreur chargement relations concours :", err.message);
+        }
+      }
+
+      async function sauvegarderConcours() {
+        const payload = {
+          titre: document.getElementById("conc-titre").value.trim(),
+          organisme: document.getElementById("conc-organisme").value.trim(),
+          categorie: document.getElementById("conc-categorie").value.trim(),
+          statut: document.getElementById("conc-statut").value,
+          niveau: document.getElementById("conc-niveau").value,
+          ouverture: document.getElementById("conc-ouverture").value || null,
+          cloture: document.getElementById("conc-cloture").value || null,
+          dateOuverture: document.getElementById("conc-ouverture").value || null,
+          dateCloture: document.getElementById("conc-cloture").value || null,
+          statutAuto: document.getElementById("conc-statut-auto").checked,
+          dateVerifiee: document.getElementById("conc-date-verifiee").checked,
+          // Champ vide = montant inconnu/variable → null (distinct de 0 =
+          // gratuit confirmé). Avant ce correctif, `parseInt("") || 0`
+          // envoyait TOUJOURS 0 pour un champ vide, rendant impossible
+          // de créer un concours dont les frais ne sont pas encore
+          // confirmés sans afficher à tort "Gratuit".
+          frais: document.getElementById("conc-frais").value === ""
+            ? null
+            : parseInt(document.getElementById("conc-frais").value),
+          razFrais: document.getElementById("conc-frais-raz").checked,
+          fraisDetail: document.getElementById("conc-frais-detail").value.trim() || null,
+          places:
+            parseInt(document.getElementById("conc-places").value) || null,
+          conditions: document.getElementById("conc-conditions").value.trim(),
+          pieces: document
+            .getElementById("conc-pieces")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          centres: document
+            .getElementById("conc-centres")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          couleur: document.getElementById("conc-couleur").value,
+          structureId: document.getElementById("conc-structure").value
+            ? parseInt(document.getElementById("conc-structure").value)
+            : null,
+          matiereIds: Array.from(document.getElementById("conc-matieres").selectedOptions).map((o) => parseInt(o.value)),
+          diplomeIds: Array.from(document.getElementById("conc-diplomes").selectedOptions).map((o) => parseInt(o.value)),
+          ageMin: document.getElementById("conc-age-min").value ? parseInt(document.getElementById("conc-age-min").value) : null,
+          ageMax: document.getElementById("conc-age-max").value ? parseInt(document.getElementById("conc-age-max").value) : null,
+          sexe: document.getElementById("conc-sexe").value,
+          historique: document.getElementById("conc-historique").value.trim(),
+          salaire: document.getElementById("conc-salaire").value.trim(),
+          debouches: document.getElementById("conc-debouches").value.trim(),
+          adresse: document.getElementById("conc-adresse").value.trim(),
+          communiques: texteVersCommuniques(document.getElementById("conc-communiques").value),
+          faq: texteVersFaq(document.getElementById("conc-faq").value),
+          dateComposition: document.getElementById("conc-composition").value || "",
+          dateResultats: document.getElementById("conc-date-resultats").value || "",
+          lienOfficiel: document.getElementById("conc-lien").value.trim() || null,
+          procedureInscription: document.getElementById("conc-procedure").value.trim(),
+          conseils: document.getElementById("conc-conseils").value.trim(),
+          sourceInfo: document.getElementById("conc-source-info").value.trim(),
+          sourceUrl: document.getElementById("conc-source-url").value.trim(),
+          verifieLe: document.getElementById("conc-verifie-le").value || "",
+          archive: document.getElementById("conc-archive").checked,
+        };
+        if (!payload.titre || !payload.organisme || !payload.categorie) {
+          window.afficherToast(
+            "Titre, organisme et catégorie sont requis.",
+            "warn",
+          );
+          return;
+        }
+        const btn = document.getElementById("btn-save-conc");
+        btn.classList.add("btn--chargement");
+        btn.disabled = true;
+        try {
+          if (suggestionEnApprobation) {
+            await apiCall(`/admin/concours-suggestions/${suggestionEnApprobation}/approuver`, {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            window.afficherToast("Concours publié à partir de la suggestion !", "succes");
+            suggestionEnApprobation = null;
+          } else if (editConcId) {
+            await window.API.Concours.modifier(editConcId, payload);
+            window.afficherToast("Concours modifié !", "succes");
+          } else {
+            await window.API.Concours.creer(payload);
+            window.afficherToast("Concours ajouté !", "succes");
+          }
+          fermerModal("modal-add-concours");
+          editConcId = null;
+          await charger();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        } finally {
+          btn.classList.remove("btn--chargement");
+          btn.disabled = false;
+        }
+      }
+
+      // ── Lot 18 : Sources & Suggestions ──────────────────────
+      let suggestionEnApprobation = null;
+
+      document.addEventListener("DOMContentLoaded", chargerCompteurSuggestions);
+
+      async function chargerCompteurSuggestions() {
+        try {
+          const { total } = await apiCall("/admin/concours-suggestions");
+          const badge = document.getElementById("badge-suggestions");
+          if (total > 0) {
+            badge.textContent = total;
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        } catch {
+          // silencieux — pas bloquant pour le reste de la page
+        }
+      }
+
+      function ouvrirModalSources() {
+        ouvrirModal("modal-sources");
+        changerOngletSources("suggestions");
+      }
+
+      function changerOngletSources(onglet) {
+        document.getElementById("zone-suggestions").classList.toggle("hidden", onglet !== "suggestions");
+        document.getElementById("zone-sources").classList.toggle("hidden", onglet !== "sources");
+        document.getElementById("onglet-suggestions").className = `btn btn--sm ${onglet === "suggestions" ? "btn--vert" : "btn--gris"}`;
+        document.getElementById("onglet-sources").className = `btn btn--sm ${onglet === "sources" ? "btn--vert" : "btn--gris"}`;
+        if (onglet === "suggestions") chargerSuggestions();
+        else chargerSourcesRSS();
+      }
+
+      async function chargerSuggestions() {
+        const div = document.getElementById("liste-suggestions");
+        try {
+          const { suggestions } = await apiCall("/admin/concours-suggestions");
+          div.innerHTML = suggestions.length
+            ? suggestions.map((s) => `
+              <div style="border:1px solid var(--gris-bordure);border-radius:10px;padding:12px 14px;margin-bottom:10px;">
+                <div style="font-weight:700;font-size:0.88rem;">${echapperHtml(s.titre)}</div>
+                <div style="font-size:0.78rem;color:var(--gris-texte);margin:4px 0 8px;">${echapperHtml(s.extrait || "")}</div>
+                <div style="font-size:0.75rem;color:var(--gris-texte);margin-bottom:8px;">📡 ${echapperHtml(s.source_nom || "?")} ${s.lien ? `· <a href="${echapperHtml(urlSure(s.lien, "#"))}" target="_blank" rel="noopener">Voir l'article ↗</a>` : ""}</div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn--vert btn--sm" onclick="approuverSuggestion(${s.id}, ${echapperHtml(JSON.stringify(s.titre))})">✓ Approuver / compléter</button>
+                  <button class="btn btn--gris btn--sm" onclick="rejeterSuggestion(${s.id})">✕ Rejeter</button>
+                </div>
+              </div>`).join("")
+            : `<p style="text-align:center;color:var(--gris-texte);padding:20px;">Aucune suggestion en attente.</p>`;
+        } catch (err) {
+          div.innerHTML = `<p style="color:#dc2626;">Erreur : ${echapperHtml(err.message)}</p>`;
+        }
+      }
+
+      function approuverSuggestion(id, titre) {
+        suggestionEnApprobation = id;
+        fermerModal("modal-sources");
+        ouvrirAjout();
+        document.getElementById("conc-titre").value = titre;
+        window.afficherToast("Complétez les informations manquantes puis enregistrez pour publier ce concours.", "info");
+      }
+
+      async function rejeterSuggestion(id) {
+        try {
+          await apiCall(`/admin/concours-suggestions/${id}/rejeter`, { method: "POST" });
+          await chargerSuggestions();
+          await chargerCompteurSuggestions();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function declencherDetectionManuelle() {
+        try {
+          const { message } = await apiCall("/admin/concours-sources/detecter", { method: "POST" });
+          window.afficherToast(message, "succes");
+          await chargerSuggestions();
+          await chargerCompteurSuggestions();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function chargerSourcesRSS() {
+        const div = document.getElementById("liste-sources");
+        try {
+          const { sources } = await apiCall("/admin/concours-sources");
+          div.innerHTML = sources.length
+            ? sources.map((s) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--gris-bordure);">
+                <div>
+                  <div style="font-weight:700;font-size:0.85rem;">${echapperHtml(s.nom)}</div>
+                  <div style="font-size:0.75rem;color:var(--gris-texte);">${echapperHtml(s.url)}</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="badge ${s.actif ? "badge--vert" : "badge--gris"}" style="border:none;cursor:pointer;" onclick="basculerSourceRSS(${s.id}, ${s.actif})">${s.actif ? "Active" : "Inactive"}</button>
+                  <button class="btn btn--gris btn--sm" onclick="supprimerSourceRSS(${s.id})">🗑️</button>
+                </div>
+              </div>`).join("")
+            : `<p style="text-align:center;color:var(--gris-texte);padding:20px;">Aucune source configurée — les sources par défaut sont utilisées en attendant.</p>`;
+        } catch (err) {
+          div.innerHTML = `<p style="color:#dc2626;">Erreur : ${echapperHtml(err.message)}</p>`;
+        }
+      }
+
+      async function ajouterSource() {
+        const nom = document.getElementById("source-nom").value.trim();
+        const url = document.getElementById("source-url").value.trim();
+        if (!nom || !url) return window.afficherToast("Nom et URL requis.", "warn");
+        try {
+          await apiCall("/admin/concours-sources", { method: "POST", body: JSON.stringify({ nom, url }) });
+          document.getElementById("source-nom").value = "";
+          document.getElementById("source-url").value = "";
+          await chargerSourcesRSS();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function basculerSourceRSS(id, actifActuel) {
+        try {
+          await apiCall(`/admin/concours-sources/${id}`, { method: "PATCH", body: JSON.stringify({ actif: !actifActuel }) });
+          await chargerSourcesRSS();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function supprimerSourceRSS(id) {
+        if (!confirm("Supprimer cette source ?")) return;
+        try {
+          await apiCall(`/admin/concours-sources/${id}`, { method: "DELETE" });
+          await chargerSourcesRSS();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function supprimer(id, titre) {
+        if (!confirm(`Supprimer "${titre}" ?`)) return;
+        try {
+          await window.API.Concours.supprimer(id);
+          window.afficherToast("Concours supprimé.", "succes");
+          await charger();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

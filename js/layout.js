@@ -313,7 +313,7 @@ const FOOTER_MEMBRE_HTML = `<footer class="footer footer--membre">
 // Notification de paiement (membre connecté uniquement) : chargée à la demande, jamais pour un visiteur.
 (function () {
   try {
-    if (!localStorage.getItem("ecc_token") || location.pathname.startsWith("/auth/") || location.pathname.startsWith("/admin/")) return;
+    if (!localStorage.getItem("ecc_token") || location.pathname.startsWith("/auth/") || !!document.querySelector('meta[name="ecc-page"][content="admin"]')) return;
     window.addEventListener("load", () => {
       const sc = document.createElement("script");
       sc.src = "/js/paiement-notif.js";

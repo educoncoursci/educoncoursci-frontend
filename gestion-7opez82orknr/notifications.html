@@ -1,0 +1,505 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications — Admin ProInsertion CI</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  <style>@media (max-width: 900px){ .grille-notifs{ grid-template-columns: 1fr !important; } }</style>    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav
+      class="navbar"
+      style="
+        background: #0a1628;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <button
+          onclick="window.Auth?.deconnecter?.()"
+          class="btn btn--gris btn--sm"
+        >
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Notifications</div>
+              <div class="admin-topbar__sous">
+                Envoyez des e-mails à vos utilisateurs
+              </div>
+            </div>
+            <button onclick="envoyerRappels()" class="btn btn--gris btn--sm">
+              ⏰ Rappels clôture auto
+            </button>
+          </div>
+
+          <div class="grille-notifs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <!-- Formulaire envoi -->
+            <div>
+              <div class="admin-card">
+                <div class="admin-card__header">
+                  <div class="admin-card__titre">
+                    <span data-icone="email" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Envoyer une notification
+                  </div>
+                </div>
+                <div class="admin-card__corps">
+                  <!-- Cible -->
+                  <div style="margin-bottom: 18px">
+                    <label class="form-label" style="margin-bottom: 10px"
+                      >Destinataires</label
+                    >
+                    <div class="notif-cible">
+                      <div
+                        class="notif-cible__option actif"
+                        id="cible-tous"
+                        onclick="setCible('tous')"
+                      >
+                        <div class="notif-cible__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></div>
+                        <div class="notif-cible__label">Tous</div>
+                        <div class="notif-cible__count" id="count-tous">—</div>
+                      </div>
+                      <div
+                        class="notif-cible__option"
+                        id="cible-premium"
+                        onclick="setCible('premium')"
+                      >
+                        <div class="notif-cible__icone">⭐</div>
+                        <div class="notif-cible__label">Premium</div>
+                        <div class="notif-cible__count" id="count-premium">
+                          —
+                        </div>
+                      </div>
+                      <div
+                        class="notif-cible__option"
+                        id="cible-gratuit"
+                        onclick="setCible('gratuit')"
+                      >
+                        <div class="notif-cible__icone">🆓</div>
+                        <div class="notif-cible__label">Gratuits</div>
+                        <div class="notif-cible__count" id="count-gratuit">
+                          —
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-groupe">
+                    <label class="form-label">Titre <span>*</span></label>
+                    <input
+                      type="text"
+                      id="notif-titre"
+                      class="form-input"
+                      placeholder="Ex: Nouveau concours disponible !"
+                    />
+                  </div>
+                  <div class="form-groupe">
+                    <label class="form-label">Message <span>*</span></label>
+                    <textarea
+                      id="notif-message"
+                      class="form-textarea"
+                      rows="5"
+                      placeholder="Contenu de la notification…"
+                    ></textarea>
+                  </div>
+                  <div class="form-groupe">
+                    <label class="form-checkbox">
+                      <input type="checkbox" id="notif-urgent" />
+                      <label for="notif-urgent">🔴 Marquer comme urgente</label>
+                    </label>
+                  </div>
+
+                  <div
+                    id="notif-result"
+                    class="hidden"
+                    style="margin-bottom: 12px"
+                  ></div>
+
+                  <button
+                    onclick="envoyerNotif()"
+                    id="btn-envoyer-notif"
+                    class="btn btn--primaire btn--full"
+                  >
+                    📧 Envoyer la notification
+                  </button>
+                </div>
+              </div>
+
+              <!-- Rappels automatiques -->
+              <div class="admin-card" style="margin-top: 20px">
+                <div class="admin-card__header">
+                  <div class="admin-card__titre">⏰ Rappels automatiques</div>
+                </div>
+                <div class="admin-card__corps">
+                  <p
+                    style="
+                      font-size: 0.88rem;
+                      color: var(--gris-texte);
+                      margin-bottom: 16px;
+                    "
+                  >
+                    Ces rappels partent désormais <strong>automatiquement tous les jours à 8h</strong>
+                    pour les concours dont la clôture approche (J-7, J-3, J-1),
+                    en respectant les préférences de chaque utilisateur (email/WhatsApp,
+                    catégories). Le bouton ci-dessous reste utile pour un envoi immédiat
+                    ponctuel (les doublons sont automatiquement évités).
+                  </p>
+                  <div
+                    id="rappels-result"
+                    class="hidden"
+                    style="margin-bottom: 12px"
+                  ></div>
+                  <button
+                    onclick="envoyerRappels()"
+                    id="btn-rappels"
+                    class="btn btn--outline-vert btn--full"
+                  >
+                    ⏰ Lancer les rappels maintenant
+                  </button>
+                </div>
+              </div>
+
+              <!-- File d'attente WhatsApp (Module 4) -->
+              <div class="admin-card" style="margin-top: 20px">
+                <div class="admin-card__header">
+                  <div class="admin-card__titre"><span data-icone="whatsapp" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> File d'attente WhatsApp</div>
+                  <button
+                    onclick="chargerFileWhatsapp()"
+                    style="font-size: 0.82rem; color: var(--vert); background: none; border: none; cursor: pointer; font-weight: 700;"
+                  >
+                    Actualiser
+                  </button>
+                </div>
+                <div class="admin-card__corps">
+                  <p style="font-size: 0.85rem; color: var(--gris-texte); margin-bottom: 14px;">
+                    Tant qu'aucune API WhatsApp Business officielle n'est configurée
+                    (voir <code>.env</code>), les messages atterrissent ici pour un
+                    envoi manuel via WhatsApp Web/Business. Marque-les comme envoyés
+                    une fois fait.
+                  </p>
+                  <div id="liste-whatsapp-file">
+                    <div class="chargement"><div class="spinner"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- File d'attente SMS (Lot 11) -->
+              <div class="admin-card" style="margin-top: 20px">
+                <div class="admin-card__header">
+                  <div class="admin-card__titre"><span data-icone="telephone" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> File d'attente SMS</div>
+                  <button
+                    onclick="chargerFileSms()"
+                    style="font-size: 0.82rem; color: var(--vert); background: none; border: none; cursor: pointer; font-weight: 700;"
+                  >
+                    Actualiser
+                  </button>
+                </div>
+                <div class="admin-card__corps">
+                  <p style="font-size: 0.85rem; color: var(--gris-texte); margin-bottom: 14px;">
+                    Tant qu'aucune passerelle SMS officielle n'est configurée
+                    (voir <code>.env</code>), les messages atterrissent ici pour un
+                    envoi manuel. Marque-les comme envoyés une fois fait.
+                  </p>
+                  <div id="liste-sms-file">
+                    <div class="chargement"><div class="spinner"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Historique -->
+            <div>
+              <div class="admin-card">
+                <div class="admin-card__header">
+                  <div class="admin-card__titre"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Historique des envois</div>
+                  <button
+                    onclick="chargerHistorique()"
+                    style="
+                      font-size: 0.82rem;
+                      color: var(--vert);
+                      background: none;
+                      border: none;
+                      cursor: pointer;
+                      font-weight: 700;
+                    "
+                  >
+                    Actualiser
+                  </button>
+                </div>
+                <div class="admin-card__corps" id="historique-notifs">
+                  <div class="chargement"><div class="spinner"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script>
+      let cibleActive = "tous";
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await Promise.all([chargerStats(), chargerHistorique()]);
+      });
+
+      async function chargerStats() {
+        try {
+          const data = await window.API.Admin.stats();
+          const u = data.utilisateurs;
+          document.getElementById("count-tous").textContent = u.total;
+          document.getElementById("count-premium").textContent = u.premium;
+          document.getElementById("count-gratuit").textContent = u.gratuit;
+        } catch {}
+      }
+
+      function setCible(cible) {
+        cibleActive = cible;
+        ["tous", "premium", "gratuit"].forEach((c) => {
+          document
+            .getElementById(`cible-${c}`)
+            .classList.toggle("actif", c === cible);
+        });
+      }
+
+      async function envoyerNotif() {
+        const titre = document.getElementById("notif-titre").value.trim();
+        const message = document.getElementById("notif-message").value.trim();
+        const urgent = document.getElementById("notif-urgent").checked;
+        const res = document.getElementById("notif-result");
+        const btn = document.getElementById("btn-envoyer-notif");
+
+        if (!titre || !message) {
+          affRes(res, "Titre et message requis.", "erreur");
+          return;
+        }
+
+        btn.classList.add("btn--chargement");
+        btn.disabled = true;
+        try {
+          const data = await window.API.Admin.envoyerNotif(
+            titre,
+            message,
+            cibleActive,
+            urgent,
+          );
+          affRes(
+            res,
+            `✅ Envoyé à ${data.envoyes} utilisateur(s) · ${data.echecs} échec(s)`,
+            "succes",
+          );
+          document.getElementById("notif-titre").value = "";
+          document.getElementById("notif-message").value = "";
+          document.getElementById("notif-urgent").checked = false;
+          await chargerHistorique();
+        } catch (err) {
+          affRes(res, err.message, "erreur");
+        } finally {
+          btn.classList.remove("btn--chargement");
+          btn.disabled = false;
+        }
+      }
+
+      async function envoyerRappels() {
+        const btn = document.getElementById("btn-rappels");
+        const res = document.getElementById("rappels-result");
+        btn.classList.add("btn--chargement");
+        btn.disabled = true;
+        try {
+          const data = await window.API.Admin.envoyerRappels();
+          affRes(res, data.message || "Rappels envoyés.", "succes");
+          res.classList.remove("hidden");
+        } catch (err) {
+          affRes(res, err.message, "erreur");
+          res.classList.remove("hidden");
+        } finally {
+          btn.classList.remove("btn--chargement");
+          btn.disabled = false;
+        }
+      }
+
+            async function chargerFileWhatsapp() {
+        const div = document.getElementById("liste-whatsapp-file");
+        try {
+          const { envois } = await window.API.Admin.fileWhatsapp();
+          div.innerHTML = envois.length
+            ? envois.map((e) => `
+              <div style="border:1px solid var(--gris-bordure);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:start;gap:10px;">
+                  <div>
+                    <div style="font-weight:700;font-size:0.88rem;">${echapperHtml(e.numero)}</div>
+                    <div style="font-size:0.82rem;color:var(--gris-texte);margin-top:4px;white-space:pre-wrap;">${echapperHtml(e.message)}</div>
+                  </div>
+                  <button class="btn btn--vert btn--sm" onclick="marquerWhatsappEnvoye(${e.id})" style="white-space:nowrap;">✓ Envoyé</button>
+                </div>
+              </div>`).join("")
+            : `<p style="color:var(--gris-texte);font-size:0.88rem;text-align:center;padding:20px 0;">File vide — rien à envoyer manuellement pour l'instant.</p>`;
+        } catch (err) {
+          div.innerHTML = `<p style="color:#dc2626;font-size:0.85rem;">Erreur : ${echapperHtml(err.message)}</p>`;
+        }
+      }
+
+      async function marquerWhatsappEnvoye(id) {
+        try {
+          await window.API.Admin.marquerWhatsappEnvoye(id);
+          window.afficherToast("Marqué comme envoyé.", "succes");
+          await chargerFileWhatsapp();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function chargerFileSms() {
+        const div = document.getElementById("liste-sms-file");
+        try {
+          const { envois } = await window.API.Admin.fileSms();
+          div.innerHTML = envois.length
+            ? envois.map((e) => `
+              <div style="border:1px solid var(--gris-bordure);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:start;gap:10px;">
+                  <div>
+                    <div style="font-weight:700;font-size:0.88rem;">${echapperHtml(e.numero)}</div>
+                    <div style="font-size:0.82rem;color:var(--gris-texte);margin-top:4px;white-space:pre-wrap;">${echapperHtml(e.message)}</div>
+                  </div>
+                  <button class="btn btn--vert btn--sm" onclick="marquerSmsEnvoye(${e.id})" style="white-space:nowrap;">✓ Envoyé</button>
+                </div>
+              </div>`).join("")
+            : `<p style="color:var(--gris-texte);font-size:0.88rem;text-align:center;padding:20px 0;">File vide — rien à envoyer manuellement pour l'instant.</p>`;
+        } catch (err) {
+          div.innerHTML = `<p style="color:#dc2626;font-size:0.85rem;">Erreur : ${echapperHtml(err.message)}</p>`;
+        }
+      }
+
+      async function marquerSmsEnvoye(id) {
+        try {
+          await window.API.Admin.marquerSmsEnvoye(id);
+          window.afficherToast("Marqué comme envoyé.", "succes");
+          await chargerFileSms();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function chargerHistorique() {
+        const div = document.getElementById("historique-notifs");
+        try {
+          const data = await window.API.Admin.historiqueNotifs();
+          const liste = data.notifications || [];
+          if (liste.length === 0) {
+            div.innerHTML = `<div style="color:var(--gris-texte);font-size:0.9rem;">Aucune notification envoyée.</div>`;
+            return;
+          }
+          div.innerHTML = liste
+            .slice(0, 15)
+            .map(
+              (n) => `
+      <div style="padding:12px 0;border-bottom:1px solid var(--gris-clair);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+          <div style="font-weight:700;font-size:0.88rem;flex:1;">${n.urgent ? '<span style="color:var(--rouge);">🔴</span> ' : ""} ${echapperHtml(n.titre)}</div>
+          <span class="badge badge--gris" style="font-size:0.7rem;flex-shrink:0;">${echapperHtml(n.cible || "tous")}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--gris-texte);">${echapperHtml((n.message || "").slice(0, 80))}${n.message?.length > 80 ? "…" : ""}</div>
+        <div style="font-size:0.72rem;color:var(--gris-texte);margin-top:4px;">${n.date ? new Date(n.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}</div>
+      </div>`,
+            )
+            .join("");
+        } catch {
+          div.innerHTML = `<div style="color:var(--gris-texte);">Erreur de chargement.</div>`;
+        }
+      }
+
+      function affRes(el, texte, type) {
+        el.className = `alerte alerte--${type === "succes" ? "succes" : "erreur"}`;
+        el.textContent = texte;
+        el.classList.remove("hidden");
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

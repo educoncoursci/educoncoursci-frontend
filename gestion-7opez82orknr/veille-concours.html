@@ -1,0 +1,177 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veille concours — Admin ProInsertion CI</title>
+    <meta name="description" content="Mise à jour automatique des concours depuis les pages officielles.">
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav class="navbar" style="background: #0a1628; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <button onclick="window.Auth?.deconnecter?.()" class="btn btn--gris btn--sm">Déconnexion</button>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Veille des concours</div>
+              <div class="admin-topbar__sous" id="sous-titre">Chargement…</div>
+            </div>
+            <button onclick="charger()" class="btn btn--outline-vert btn--sm">Actualiser</button>
+          </div>
+          <p style="font-size:0.85rem;color:var(--gris-texte);margin:0 0 14px;max-width:760px;">
+            Les pages officielles listées ci-dessous sont relues automatiquement toutes les 3 heures. Quand un concours y est annoncé, il est créé (ou mis à jour) dans l'espace concours, et son classement « à venir / en cours / terminé » suit ensuite les dates tout seul. Une date qui n'est pas retrouvée dans le texte de la page n'est jamais publiée : la détection arrive alors dans les suggestions, à valider à la main. Vous êtes prévenu par e-mail à chaque publication ou changement de dates.
+          </p>
+          <div id="domaines" style="font-size:0.82rem;margin-bottom:14px;"></div>
+          <h2 style="font-size:1rem;margin:0 0 10px;">Ajouter une page officielle</h2>
+          <form id="form-ajout" onsubmit="ajouter(event)" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+            <input id="v-nom" required maxlength="150" placeholder="Nom (ex. CAFOP IA 2027 — site officiel)" style="flex:1 1 220px;padding:9px 12px;border:1.5px solid var(--gris-bordure);border-radius:10px;font-size:0.85rem;" />
+            <input id="v-url" required type="url" placeholder="https://…" style="flex:2 1 300px;padding:9px 12px;border:1.5px solid var(--gris-bordure);border-radius:10px;font-size:0.85rem;" />
+            <button class="btn btn--vert btn--sm" type="submit">Ajouter</button>
+          </form>
+          <h2 style="font-size:1rem;margin:0 0 10px;">Pages surveillées</h2>
+          <div class="admin-tableau-wrap">
+            <table class="admin-tableau">
+              <thead><tr><th>Page</th><th>Dernière vérification</th><th>Résultat</th><th>Concours lié</th><th>Actif</th><th>Publication auto</th><th></th></tr></thead>
+              <tbody id="tbody-veille"><tr><td colspan="7" style="text-align:center;padding:20px;color:var(--gris-texte);">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+          <p style="font-size:0.8rem;color:var(--gris-texte);margin-top:12px;">
+            Limites : la veille lit le texte de la page ; une page affichée uniquement par JavaScript peut apparaître « vide ». Les concours à valider à la main se trouvent dans la page Concours (suggestions).
+          </p>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await charger();
+      });
+      const e = (v) => echapperHtml(v == null ? "" : String(v));
+      async function charger() {
+        try {
+          const r = await window.API.VeilleConcours.liste();
+          document.getElementById("sous-titre").textContent = `${r.total} page(s) surveillée(s)`;
+          document.getElementById("domaines").innerHTML = "Domaines autorisés à publier automatiquement : <b>" + (r.domaines_officiels || []).map(e).join(", ") + "</b>";
+          document.getElementById("tbody-veille").innerHTML = r.sources.length ? r.sources.map((s) => `<tr>
+            <td><b>${e(s.nom)}</b><br><a href="${e(s.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;word-break:break-all;">${e(s.url)}</a></td>
+            <td style="font-size:0.82rem;white-space:nowrap;">${s.derniere_verif ? new Date(s.derniere_verif).toLocaleString("fr-FR") : "Jamais"}</td>
+            <td style="font-size:0.82rem;max-width:300px;">${s.derniere_erreur ? `<span class="badge badge--rouge" style="font-size:0.75rem;">Erreur</span> ${e(s.derniere_erreur)}` : e(s.dernier_resultat || "—")}</td>
+            <td style="font-size:0.82rem;">${s.concours_id ? e(s.concours_titre || "#" + s.concours_id) : "—"}</td>
+            <td><input type="checkbox" ${s.actif ? "checked" : ""} onchange="basculer(${s.id},'actif',this.checked)" aria-label="Actif" /></td>
+            <td><input type="checkbox" ${s.publication_auto ? "checked" : ""} onchange="basculer(${s.id},'publication_auto',this.checked)" aria-label="Publication automatique" /></td>
+            <td style="white-space:nowrap;"><button class="btn btn--outline-vert btn--sm" onclick="verifier(${s.id},this)">Vérifier maintenant</button>
+              <button class="btn btn--gris btn--sm" onclick="retirer(${s.id})">Retirer</button></td></tr>`).join("")
+            : `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucune page surveillée.</td></tr>`;
+        } catch (err) { window.afficherToast("Erreur : " + err.message, "erreur"); }
+      }
+      async function ajouter(ev) {
+        ev.preventDefault();
+        try {
+          const r = await window.API.VeilleConcours.ajouter(document.getElementById("v-nom").value.trim(), document.getElementById("v-url").value.trim());
+          window.afficherToast(r.avertissement || "Page ajoutée.", r.avertissement ? "info" : "succes");
+          document.getElementById("form-ajout").reset();
+          await charger();
+        } catch (err) { window.afficherToast("Erreur : " + err.message, "erreur"); }
+      }
+      async function basculer(id, champ, valeur) {
+        try { await window.API.VeilleConcours.modifier(id, { [champ]: valeur }); }
+        catch (err) { window.afficherToast("Erreur : " + err.message, "erreur"); await charger(); }
+      }
+      async function verifier(id, btn) {
+        btn.disabled = true; btn.textContent = "Lecture…";
+        try {
+          const r = await window.API.VeilleConcours.verifier(id);
+          const b = r.bilan || {};
+          window.afficherToast(b.statut === "erreur" ? "Erreur : " + b.erreur : "Résultat : " + b.statut, b.statut === "erreur" ? "erreur" : "succes");
+        } catch (err) { window.afficherToast("Erreur : " + err.message, "erreur"); }
+        await charger();
+      }
+      async function retirer(id) {
+        if (!confirm("Retirer cette page de la veille ? Le concours déjà publié reste en place.")) return;
+        try { await window.API.VeilleConcours.supprimer(id); await charger(); }
+        catch (err) { window.afficherToast("Erreur : " + err.message, "erreur"); }
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

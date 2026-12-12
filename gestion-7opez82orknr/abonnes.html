@@ -1,0 +1,342 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abonnés — Admin ProInsertion CI</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav
+      class="navbar"
+      style="
+        background: #0a1628;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <div style="display: flex; gap: 10px">
+          <button onclick="exporterCSV()" class="btn btn--gris btn--sm">
+            <span data-icone="telechargement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Exporter CSV
+          </button>
+          <button
+            onclick="window.Auth?.deconnecter?.()"
+            class="btn btn--gris btn--sm"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien actif"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Utilisateurs & Abonnés</div>
+              <div class="admin-topbar__sous" id="sub-abonnes">Chargement…</div>
+            </div>
+            <div class="admin-topbar__actions">
+              <button
+                onclick="changerVue('tous')"
+                id="vue-tous"
+                class="btn btn--primaire btn--sm"
+              >
+                Tous
+              </button>
+              <button
+                onclick="changerVue('premium')"
+                id="vue-premium"
+                class="btn btn--gris btn--sm"
+              >
+                ⭐ Premium
+              </button>
+            </div>
+          </div>
+
+          <!-- Recherche -->
+          <div style="display: flex; gap: 12px; margin-bottom: 20px">
+            <input
+              type="text"
+              id="recherche-users"
+              placeholder="🔍 Rechercher par nom ou e-mail…"
+              oninput="filtrerUsers()"
+              style="
+                flex: 1;
+                padding: 10px 14px;
+                border: 1.5px solid var(--gris-bordure);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+                outline: none;
+              "
+            />
+          </div>
+
+          <!-- Tableau -->
+          <div class="admin-tableau-wrap">
+            <table class="admin-tableau">
+              <thead>
+                <tr>
+                  <th>Utilisateur</th>
+                  <th>E-mail</th>
+                  <th>Abonnement</th>
+                  <th>Plan</th>
+                  <th>Expiration</th>
+                  <th>Inscription</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-users">
+                <tr>
+                  <td
+                    colspan="7"
+                    style="
+                      text-align: center;
+                      padding: 40px;
+                      color: var(--gris-texte);
+                    "
+                  >
+                    Chargement…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script>
+      let tousUsers = [];
+      let vueActive = "tous";
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await chargerUsers();
+      });
+
+      async function chargerUsers() {
+        try {
+          const [allData, premData] = await Promise.all([
+            window.API.Admin.users({ limit: 1000 }),
+            window.API.Admin.abonnes(),
+          ]);
+          tousUsers = allData.utilisateurs || [];
+          document.getElementById("sub-abonnes").textContent =
+            `${allData.total ?? tousUsers.length} utilisateurs${(allData.total || 0) > tousUsers.length ? ` (les ${tousUsers.length} plus récents affichés)` : ""} · ${premData.total} abonnés Premium · ${premData.revenus} de revenus`;
+          afficherUsers();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      function changerVue(vue) {
+        vueActive = vue;
+        document.getElementById("vue-tous").className =
+          vue === "tous"
+            ? "btn btn--primaire btn--sm"
+            : "btn btn--gris btn--sm";
+        document.getElementById("vue-premium").className =
+          vue === "premium"
+            ? "btn btn--primaire btn--sm"
+            : "btn btn--gris btn--sm";
+        afficherUsers();
+      }
+
+      function filtrerUsers() {
+        afficherUsers();
+      }
+
+      function afficherUsers() {
+        const rech = document
+          .getElementById("recherche-users")
+          .value.toLowerCase();
+        let liste = tousUsers.filter((u) => {
+          if (vueActive === "premium" && !u.premium) return false;
+          if (
+            rech &&
+            !u.nom.toLowerCase().includes(rech) &&
+            !u.email.toLowerCase().includes(rech)
+          )
+            return false;
+          return true;
+        });
+
+        const tbody = document.getElementById("tbody-users");
+        if (liste.length === 0) {
+          window.paginer("users", [], tbody, afficherUsers); tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--gris-texte);">Aucun utilisateur trouvé.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = window.paginer("users", liste, tbody, afficherUsers)
+          .map(
+            (u) => `
+    <tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="admin-tableau__avatar">${echapperHtml(u.nom?.[0]?.toUpperCase() || "?")}</div>
+          <span style="font-weight:700;font-size:0.9rem;">${echapperHtml(u.nom)}</span>
+          ${u.role === "admin" ? '<span class="badge badge--rouge" style="font-size:0.65rem;">Admin</span>' : ""}
+        </div>
+      </td>
+      <td style="font-size:0.85rem;">${echapperHtml(u.email)}</td>
+      <td>${u.premium ? '<span class="badge badge--premium">⭐ Premium</span>' : '<span class="badge badge--gris">🆓 Gratuit</span>'}</td>
+      <td style="font-size:0.85rem;">${u.premium_plan || "—"}</td>
+      <td style="font-size:0.82rem;">${u.premium_expire ? new Date(u.premium_expire).toLocaleDateString("fr-FR") : "—"}</td>
+      <td style="font-size:0.78rem;color:var(--gris-texte);">${u.date_inscription ? new Date(u.date_inscription).toLocaleDateString("fr-FR") : "—"}</td>
+      <td>
+        <div class="admin-tableau__actions">
+          ${
+            u.premium
+              ? `<button class="admin-tableau__btn" onclick="resilier(${u.id},${echapperHtml(JSON.stringify(u.nom))})" title="Résilier Premium">❌</button>`
+              : `<button class="admin-tableau__btn admin-tableau__btn--edit" onclick="activerPremium(${u.id})" title="Activer Premium">⭐</button>`
+          }
+          <button class="admin-tableau__btn admin-tableau__btn--danger" onclick="supprimer(${u.id},${echapperHtml(JSON.stringify(u.nom))})" title="Supprimer">🗑️</button>
+        </div>
+      </td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      async function resilier(id, nom) {
+        if (!confirm(`Résilier l'abonnement de ${nom} ?`)) return;
+        try {
+          await window.API.Paiement.resilier(id);
+          window.afficherToast("Abonnement résilié.", "succes");
+          await chargerUsers();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function activerPremium(id) {
+        const formulesValides = ["1 Mois", "3 Mois", "12 Mois"];
+        const plan = prompt(
+          `Plan à activer ? Formules disponibles : ${formulesValides.join(" / ")}`,
+          "1 Mois",
+        );
+        if (!plan) return;
+        if (!formulesValides.includes(plan.trim())) {
+          window.afficherToast(
+            `Formule invalide. Utilisez exactement l'une de : ${formulesValides.join(", ")}.`,
+            "erreur",
+          );
+          return;
+        }
+        try {
+          // La durée réelle (30/90/365 jours) est calculée côté serveur
+          // à partir de la formule choisie — jamais devinée ici, pour
+          // rester cohérent avec ce qu'un paiement réel attribuerait.
+          await window.API.Admin.updateUser(id, {
+            premium: true,
+            premium_plan: plan.trim(),
+          });
+          window.afficherToast("Premium activé.", "succes");
+          await chargerUsers();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      async function supprimer(id, nom) {
+        if (!confirm(`Supprimer définitivement l'utilisateur "${nom}" ?`))
+          return;
+        try {
+          await window.API.Admin.deleteUser(id);
+          window.afficherToast("Utilisateur supprimé.", "succes");
+          await chargerUsers();
+        } catch (err) {
+          window.afficherToast(err.message, "erreur");
+        }
+      }
+
+      function exporterCSV() {
+        window.API.Admin.exportUsers();
+        window.afficherToast("Export CSV en cours…", "succes");
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>

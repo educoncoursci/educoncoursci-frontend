@@ -24,6 +24,9 @@ const token = getToken();
 return {
 "Content-Type": "application/json",
 ...(token ? { Authorization: `Bearer ${token}` } : {}),
+// Vérifications automatiques en arrière-plan (ex. alerte paiements) : elles ne comptent pas
+// comme une activité de l'administrateur pour le délai d'inactivité.
+...(window.__ACTIVITE_AUTO ? { "X-Activite-Auto": "1" } : {}),
 };
 }
 
@@ -55,6 +58,14 @@ if (response.status === 401) {
     window.location.href = "/auth/login.html?session=expiree";
   }
   throw new Error(data.error || "Session expirée.");
+}
+
+// Compte administrateur sans double authentification : on l'envoie l'activer dans son profil
+if (response.status === 403 && data && data.code === "ADMIN_2FA_REQUIS") {
+  if (!window.location.pathname.includes("/dashboard/profil.html")) {
+    setTimeout(() => { window.location.href = "/dashboard/profil.html?raison=2fa-admin#zone-2fa-statut"; }, 2500);
+  }
+  throw new Error(data.error);
 }
 
 if (!response.ok) {
@@ -251,6 +262,13 @@ return apiCall(`/concours/${id}`, { method: "DELETE" });
 //  Détection automatique de nouveaux concours : le scraper dépose
 //  des suggestions, un admin les approuve ou les rejette ici.
 // ════════════════════════════════════════════════════════════
+const VeilleConcours = {
+async liste() { return apiCall("/admin/concours-veille"); },
+async ajouter(nom, url) { return apiCall("/admin/concours-veille", { method: "POST", body: JSON.stringify({ nom, url }) }); },
+async modifier(id, champs) { return apiCall(`/admin/concours-veille/${id}`, { method: "PATCH", body: JSON.stringify(champs) }); },
+async supprimer(id) { return apiCall(`/admin/concours-veille/${id}`, { method: "DELETE" }); },
+async verifier(id) { return apiCall(`/admin/concours-veille/${id}/verifier`, { method: "POST" }); },
+};
 const ConcoursSources = {
 async liste() {
 return apiCall("/admin/concours-sources");
@@ -1192,6 +1210,6 @@ async lire(id) { return apiCall("/offres/" + encodeURIComponent(id)); },
 };
 
 window.API = {
-Offres, Auth, Concours, ConcoursSources, Paiement, CVLM, Admin, Documents, DocumentsAdmin, Search, Emploi, AssistanceSociale, Actualites, Referentiels, Eligibilite, Alertes, Users, Vitrine, CandidaturesConcours, SuiviCandidatures, AssistantConcours, Push, Forum, Marketplace, Messages,
+Offres, Auth, Concours, ConcoursSources, VeilleConcours, Paiement, CVLM, Admin, Documents, DocumentsAdmin, Search, Emploi, AssistanceSociale, Actualites, Referentiels, Eligibilite, Alertes, Users, Vitrine, CandidaturesConcours, SuiviCandidatures, AssistantConcours, Push, Forum, Marketplace, Messages,
 verifierBackend, getToken,
 };

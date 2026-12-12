@@ -576,5 +576,16 @@
         } finally { e.target.disabled = false; }
       });
 </script>
-  </body>
+      <script>
+      // Arrivée depuis l'espace d'administration : la double authentification est obligatoire
+      (function () {
+        if (!/[?&]raison=2fa-admin/.test(location.search)) return;
+        window.addEventListener("load", function () {
+          if (window.afficherToast) window.afficherToast("Activez la double authentification (2FA) ci-dessous pour accéder à l'espace d'administration, puis reconnectez-vous.", "warn");
+          var z = document.getElementById("zone-2fa-statut");
+          if (z && z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      })();
+    </script>
+</body>
 </html>

@@ -1,7 +1,6 @@
 # ProInsertion CI — robots.txt
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /dashboard/
 
 Sitemap: https://proinsertionci.org/sitemap.xml

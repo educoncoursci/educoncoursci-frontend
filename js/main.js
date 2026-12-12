@@ -621,7 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
     const chemin = location.pathname;
-    if (chemin.indexOf("/admin") === 0 || !window.API_URL) return;
+    if (!!document.querySelector('meta[name="ecc-page"][content="admin"]') || !window.API_URL) return;
     let entree = false;
     try {
       if (!sessionStorage.getItem("ecc_session")) { sessionStorage.setItem("ecc_session", "1"); entree = true; }
@@ -652,7 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
 (function rechercheGlobale() {
   let connecte = false;
   try { connecte = !!localStorage.getItem("ecc_token"); } catch (e) {}
-  if (!connecte || location.pathname.indexOf("/admin") === 0) return;
+  if (!connecte || !!document.querySelector('meta[name="ecc-page"][content="admin"]')) return;
 
   const INDEX = [
     ["Tableau de bord", "accueil espace statistiques score bienvenue", "/dashboard/index.html", "graphique"],

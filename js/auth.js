@@ -102,17 +102,44 @@ return true;
 // un utilisateur standard qui tente une URL d'admin doit atterrir sur SON
 // espace, pas sur une page publique)
 function protegerPageAdmin() {
+// Un visiteur ne doit rien apprendre sur l'espace d'administration : retour discret à l'accueil
 if (!estConnecte()) {
-window.location.href = "/auth/login.html?retour=/admin/index.html";
+window.location.replace("/");
 return false;
 }
 if (!estAdmin()) {
-afficherToast("Accès refusé — droits administrateur requis.", "erreur");
-setTimeout(() => window.location.href = "/dashboard/index.html?raison=acces-refuse", 900);
+window.location.replace("/dashboard/index.html");
 return false;
 }
 return true;
 }
+
+// Adresse de l'espace d'administration : communiquée par le serveur à l'administrateur
+// connecté uniquement (elle n'est écrite dans aucune page publique).
+function cheminAdmin() {
+try {
+const u = JSON.parse(localStorage.getItem("ecc_user") || "null");
+const c = u && u.role === "admin" && typeof u.admin_path === "string" ? u.admin_path : "";
+return /^\/[a-z0-9-]{8,60}\/$/.test(c) ? c : "";
+} catch (e) { return ""; }
+}
+window.cheminAdmin = cheminAdmin;
+// Administrateur déjà connecté avant cette mise à jour : on récupère l'adresse auprès du serveur
+(function assurerCheminAdmin() {
+try {
+const u = JSON.parse(localStorage.getItem("ecc_user") || "null");
+if (!u || u.role !== "admin" || cheminAdmin() || !localStorage.getItem("ecc_token")) return;
+window.addEventListener("load", async () => {
+try {
+const d = await apiCall("/auth/me");
+if (d && d.user && d.user.admin_path) {
+localStorage.setItem("ecc_user", JSON.stringify({ ...u, admin_path: d.user.admin_path }));
+location.reload();
+}
+} catch (e) { /* silencieux */ }
+});
+} catch (e) {}
+})();
 
 // Redirige vers la page Premium si non Premium
 function protegerPagePremium() {
@@ -224,8 +251,8 @@ let htmlDesktop, htmlMobile;
 if (user) {
 const prenom = String(user.nom || "Mon compte").split(" ")[0];
 const badgePremium = user.premium ? '<span class="badge-premium">⭐</span>' : "";
-const lienAdmin = estAdmin()
-  ? '<a href="/admin/index.html" class="navbar__sous-lien">⚙️ Administration</a>'
+const lienAdmin = estAdmin() && cheminAdmin()
+  ? '<a href="' + cheminAdmin() + 'index.html" class="navbar__sous-lien">⚙️ Administration</a>'
   : "";
 
 // Desktop : UN SEUL bouton compact (menu déroulant), quel que soit
@@ -279,13 +306,13 @@ mettreAJourHeroAccueil(user);
 //    l'espace membre), pour être visible sans défiler. Le rôle vient du serveur (rafraîchi à chaque
 //    chargement) et le serveur revérifie de toute façon chaque action d'administration.
 function ajouterLiensAdmin() {
-  const admin = estAdmin();
+  const admin = estAdmin() && !!cheminAdmin();
   document.querySelectorAll("[data-lien-admin]").forEach((n) => { if (!admin) n.remove(); });
   if (!admin) return;
   const menu = document.getElementById("menu-mobile");
   if (menu && !menu.querySelector("[data-lien-admin]")) {
     const a = document.createElement("a");
-    a.href = "/admin/index.html";
+    a.href = cheminAdmin() + "index.html";
     a.className = "btn btn--bleu btn--sm w-full";
     a.setAttribute("data-lien-admin", "");
     a.style.marginBottom = "10px";
@@ -295,7 +322,7 @@ function ajouterLiensAdmin() {
   const nav = document.querySelector(".sidebar__nav");
   if (nav && !nav.querySelector("[data-lien-admin]")) {
     const a = document.createElement("a");
-    a.href = "/admin/index.html";
+    a.href = cheminAdmin() + "index.html";
     a.className = "sidebar__lien";
     a.setAttribute("data-lien-admin", "");
     a.innerHTML = '<span class="sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Administration';

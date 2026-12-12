@@ -1,0 +1,243 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="ecc-page" content="admin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sécurité — Admin ProInsertion CI</title>
+    <meta name="description" content="Journal de sécurité, activités suspectes et sauvegardes.">
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+  </head>
+  <body style="background: var(--gris-clair)">
+    <nav class="navbar" style="background: #0a1628; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" style="color: #fff"
+          ><img src="/assets/logo-icon.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px;display:block;" />
+          <span style="color: #fff">ProInsertion CI Admin</span></a
+        >
+        <button onclick="window.Auth?.deconnecter?.()" class="btn btn--gris btn--sm">Déconnexion</button>
+      </div>
+    </nav>
+
+    <div style="padding-top: var(--navbar-h)">
+      <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Admin Panel</div>
+          </div>
+          <div class="admin-sidebar__section">Dashboard</div>
+          <a href="index.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Dashboard</a
+          >
+          <div class="admin-sidebar__section">Contenu</div>
+          <a href="concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="institution" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Concours</a
+          >
+          <a href="veille-concours.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Veille concours</a
+          >
+          <a href="referentiels.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="document" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Référentiels</a
+          >
+          <a href="temoignages.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="coeur" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Témoignages</a>
+          <a href="marketplace.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Marketplace</a>
+          <a href="academie.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="diplome" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Académie</a>
+          <a href="offres-soumises.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Offres soumises</a>
+          <a href="tarifs.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="panier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Tarifs</a>
+          <a href="emploi.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="portefeuille" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Emploi</a
+          >
+          <div class="admin-sidebar__section">Utilisateurs</div>
+          <a href="abonnes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="utilisateurs" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Abonnés</a
+          >
+          <a href="ventes.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="graphique" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Ventes</a
+          >
+          <a href="statistiques.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="tendance" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Audience</a>
+          <a href="paiements.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="paiement" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paiements</a
+          >
+          <a href="notifications.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="cloche" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Notifications</a
+          >
+          <div class="admin-sidebar__section">Système</div>
+          <a href="journal.html" class="admin-sidebar__lien"><span class="admin-sidebar__icone"><span data-icone="liste" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Journal d'activité</a>
+          <a href="securite.html" class="admin-sidebar__lien actif"><span class="admin-sidebar__icone"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Sécurité</a>
+          <a href="parametres.html" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="parametres" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Paramètres</a
+          >
+          <a href="/" class="admin-sidebar__lien"
+            ><span class="admin-sidebar__icone"><span data-icone="monde" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span></span> Voir le site</a
+          >
+        </aside>
+
+        <main class="admin-contenu">
+          <div class="admin-topbar">
+            <div>
+              <div class="admin-topbar__titre"><span data-icone="bouclier" data-taille="18" style="display:inline-flex;vertical-align:-3px;"></span> Sécurité</div>
+              <div class="admin-topbar__sous" id="sous-titre">Chargement…</div>
+            </div>
+            <button onclick="charger()" class="btn btn--outline-vert btn--sm">Actualiser</button>
+          </div>
+
+          <h2 style="font-size:1rem;margin:0 0 10px;">Sauvegardes de la base</h2>
+          <p style="font-size:0.82rem;color:var(--gris-texte);margin:0 0 10px;">
+            Une sauvegarde est créée automatiquement chaque nuit à 03h00. Sur l'hébergement actuel, ces fichiers peuvent disparaître lors d'un redémarrage ou d'un déploiement : téléchargez-en une copie régulièrement et gardez-la en lieu sûr (elle contient des données personnelles).
+          </p>
+          <div style="margin-bottom:10px;"><button id="btn-sauv" onclick="lancerSauvegarde()" class="btn btn--vert btn--sm">Créer une sauvegarde maintenant</button></div>
+          <div class="admin-tableau-wrap" style="margin-bottom:28px;">
+            <table class="admin-tableau">
+              <thead><tr><th>Fichier</th><th>Date</th><th>Taille</th><th></th></tr></thead>
+              <tbody id="tbody-sauv"><tr><td colspan="4" style="text-align:center;padding:20px;color:var(--gris-texte);">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+
+          <h2 style="font-size:1rem;margin:0 0 10px;">Adresses IP à surveiller</h2>
+          <div class="admin-tableau-wrap" style="margin-bottom:28px;">
+            <table class="admin-tableau">
+              <thead><tr><th>Adresse IP</th><th>Échecs de connexion</th><th>Comptes visés</th><th>Dernier essai</th></tr></thead>
+              <tbody id="tbody-ips"></tbody>
+            </table>
+          </div>
+
+          <h2 style="font-size:1rem;margin:0 0 10px;">Événements récents</h2>
+          <select id="filtre-evt" onchange="charger()" style="padding:9px 12px;border:1.5px solid var(--gris-bordure);border-radius:10px;font-size:0.85rem;margin-bottom:10px;">
+            <option value="important">Alertes et échecs de connexion</option>
+            <option value="admin">Historique de l'administration (connexions, actions, accès refusés)</option>
+            <option value="tous">Tous les événements (connexions, inscriptions…)</option>
+          </select>
+          <div class="admin-tableau-wrap">
+            <table class="admin-tableau">
+              <thead><tr><th>Date</th><th>Type</th><th>Personne</th><th>Appareil</th><th>Adresse IP</th><th>Détails</th></tr></thead>
+              <tbody id="tbody-evt"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin-session.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!window.Auth?.protegerPageAdmin()) return;
+        await charger();
+      });
+
+      const LIBELLES = {
+        echec_connexion: "Échec de connexion",
+        compte_bloque: "Compte bloqué",
+        connexion: "Connexion",
+        connexion_nouvelle_ip: "Connexion depuis une nouvelle adresse",
+        inscription: "Inscription",
+        mot_de_passe_change: "Mot de passe modifié",
+        mot_de_passe_reinitialise: "Mot de passe réinitialisé",
+        suspect_multi_comptes: "Suspect : plusieurs comptes visés",
+        suspect_inscriptions: "Suspect : inscriptions en masse",
+        parametre_paiement_modifie: "Réglage de paiement modifié",
+        connexion_admin: "Connexion administrateur",
+        connexion_admin_nouvelle_ip: "Admin : nouvelle adresse",
+        action_admin: "Action d'administration",
+        acces_admin_refuse: "Accès administration refusé",
+      };
+      const BADGE = { alerte: "badge--rouge", notice: "badge--orange", info: "badge--gris" };
+
+      const DETAILS = {
+        echec_connexion: "Mot de passe incorrect pour ce compte.",
+        compte_bloque: "Compte bloqué temporairement après trop d'échecs.",
+        connexion: "Connexion réussie.",
+        inscription: "Nouveau compte créé.",
+        mot_de_passe_change: "Le titulaire a changé son mot de passe.",
+        mot_de_passe_reinitialise: "Mot de passe réinitialisé via le lien reçu par e-mail.",
+      };
+
+      function appareil(ua) {
+        if (!ua) return "—";
+        const nav = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Navigateur inconnu";
+        const sys = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+        const type = /Mobile|iPhone|Android.*Mobile/.test(ua) ? "Mobile" : "Ordinateur";
+        return `${nav}${sys ? " sur " + sys : ""} (${type})`;
+      }
+
+      function taille(o) { return o > 1048576 ? (o / 1048576).toFixed(1) + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; }
+
+      async function charger() {
+        try {
+          const [s, b] = await Promise.all([window.API.Admin.securite(7, document.getElementById("filtre-evt").value), window.API.Admin.sauvegardes()]);
+          const nbAlertes = (s.evenements || []).filter((e) => e.gravite === "alerte").length;
+          document.getElementById("sous-titre").textContent = `7 derniers jours — ${nbAlertes} alerte(s)`;
+          document.getElementById("tbody-ips").innerHTML = (s.ips_actives || []).length
+            ? s.ips_actives.map((i) => `<tr><td style="font-weight:700;">${echapperHtml(i.ip)}</td><td>${i.echecs}</td><td>${i.comptes}</td><td style="font-size:0.82rem;color:var(--gris-texte);">${new Date(i.dernier).toLocaleString("fr-FR")}</td></tr>`).join("")
+            : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucune adresse à signaler.</td></tr>`;
+          document.getElementById("tbody-evt").innerHTML = (s.evenements || []).length
+            ? s.evenements.map((e) => `<tr>
+                <td style="font-size:0.82rem;color:var(--gris-texte);white-space:nowrap;">${new Date(e.created_at).toLocaleString("fr-FR")}</td>
+                <td><span class="badge ${BADGE[e.gravite] || "badge--gris"}" style="font-size:0.75rem;">${echapperHtml(LIBELLES[e.type] || e.type)}</span></td>
+                <td style="font-size:0.85rem;">${e.nom ? `<b>${echapperHtml(e.nom)}</b><br>` : ""}${echapperHtml(e.email || "—")}</td>
+                <td style="font-size:0.82rem;">${echapperHtml(appareil(e.user_agent))}</td>
+                <td style="font-size:0.85rem;">${echapperHtml(e.ip || "—")}</td>
+                <td style="font-size:0.82rem;color:var(--gris-texte);max-width:320px;">${echapperHtml(e.details || DETAILS[e.type] || "")}</td></tr>`).join("")
+            : `<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucun événement à signaler.</td></tr>`;
+          document.getElementById("tbody-sauv").innerHTML = (b.sauvegardes || []).length
+            ? b.sauvegardes.map((f) => `<tr>
+                <td style="font-size:0.85rem;">${echapperHtml(f.nom)}</td>
+                <td style="font-size:0.82rem;color:var(--gris-texte);">${new Date(f.date).toLocaleString("fr-FR")}</td>
+                <td>${taille(f.taille)}</td>
+                <td><button class="btn btn--outline-vert btn--sm" data-nom="${echapperHtml(f.nom)}" onclick="telecharger(this.dataset.nom)">Télécharger</button></td></tr>`).join("")
+            : `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--gris-texte);">Aucune sauvegarde disponible pour le moment.</td></tr>`;
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+
+      async function lancerSauvegarde() {
+        const btn = document.getElementById("btn-sauv");
+        btn.disabled = true;
+        try {
+          const r = await window.API.Admin.lancerSauvegarde();
+          window.afficherToast(`Sauvegarde créée (${r.tables} tables, ${r.lignes} lignes).`, "succes");
+          await charger();
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+        btn.disabled = false;
+      }
+
+      async function telecharger(nom) {
+        try {
+          const base = String(window.API_URL || "").replace(/\/$/, "");
+          const jeton = localStorage.getItem("ecc_token");
+          const rep = await fetch(`${base}/admin/sauvegardes/${encodeURIComponent(nom)}`, { headers: { Authorization: `Bearer ${jeton}` } });
+          if (!rep.ok) throw new Error("Téléchargement impossible (" + rep.status + ").");
+          const blob = await rep.blob();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = nom;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        } catch (err) {
+          window.afficherToast("Erreur : " + err.message, "erreur");
+        }
+      }
+    </script>
+      <script src="/js/admin-alertes.js"></script>
+  </body>
+</html>
