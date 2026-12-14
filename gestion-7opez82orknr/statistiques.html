@@ -219,7 +219,7 @@
       async function charger() {
         document.querySelectorAll(".periode-btn").forEach((b) => b.classList.toggle("actif", Number(b.dataset.j) === jours));
         try {
-          const r = await fetch(window.API_URL + "/admin/stats?jours=" + jours, { headers: { Authorization: "Bearer " + window.API.getToken() } });
+          const r = await fetch(window.API_URL + "/admin/audience?jours=" + jours, { headers: { Authorization: "Bearer " + window.API.getToken() } });
           const d = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(d.error || "Erreur " + r.status);
           rendre(d);
