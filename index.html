@@ -697,22 +697,17 @@
             const st = await window.API.Vitrine.stats();
             [["stat-comptes", st.totalUtilisateurs], ["stat-cv", st.cvGeneres]].forEach(([id, n]) => {
               n = parseInt(n, 10);
-              if (!(n >= 10)) return;
+              if (!(n >= 100)) return; // seuil de crédibilité : sous 100, le compteur n'est pas affiché
               const el = document.getElementById(id);
               el.hidden = false; el.querySelector("strong").dataset.cible = n; visible = true;
             });
           } catch (err) { console.error("Erreur chiffres :", err.message); }
           if (!document.querySelector("#ac-direct .ac-direct__stat:not([hidden])")) document.getElementById("ac-direct").hidden = true;
           try {
-            // Avis publiés depuis l'admin ; à défaut, les avis fournis par ProInsertion CI ci-dessous.
-            const AVIS_PAR_DEFAUT = [
-              { nom: "Grâce K.", role: "Abidjan", note: 4, texte: "Grâce à ProInsertion CI, j’ai pu obtenir un CV professionnel et bien structuré. Le résultat est satisfaisant et met mieux en valeur mes compétences." },
-              { nom: "Serge A.", role: "Yopougon", note: 4, texte: "Un service très pratique ! J’ai pu améliorer ma lettre de motivation et présenter ma candidature avec beaucoup plus de professionnalisme. Je recommande !" },
-              { nom: "Mariam T.", role: "Cocody", note: 3, texte: "Site bien structuré et facilite la recherche d’emploi. On retrouve plusieurs opportunités sur une seule plateforme. J’aimerais simplement voir encore plus d’offres régulièrement." },
-            ];
+            // Seuls les avis publiés depuis l'administration sont affichés (aucun avis par défaut).
             let temoignages = [];
             try { temoignages = (await window.API.Vitrine.temoignages()).temoignages; } catch (e) { /* repli ci-dessous */ }
-            if (!Array.isArray(temoignages) || temoignages.length === 0) temoignages = AVIS_PAR_DEFAUT;
+            if (!Array.isArray(temoignages)) temoignages = [];
             if (temoignages.length > 0) {
               document.getElementById("ac-avis-liste").innerHTML = temoignages.slice(0, 6).map((t) => `
       <figure class="ac-avis__carte">
