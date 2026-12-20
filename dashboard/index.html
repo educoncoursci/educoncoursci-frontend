@@ -99,7 +99,7 @@
               <button type="button" class="dash-demarrer__fermer" id="demarrer-fermer" aria-label="Masquer ce guide">Masquer</button>
             </div>
             <ol class="dash-demarrer__etapes">
-              <li data-etape="cv"><span class="dash-demarrer__num">1</span><div><strong>Créez votre CV</strong><span>La base de toutes vos candidatures.</span></div><a href="/cv-generator.html">Commencer</a></li>
+              <li data-etape="cv"><span class="dash-demarrer__num">1</span><div><strong>Préparez votre CV</strong><span>La base de toutes vos candidatures.</span></div><a href="/cv-generator.html">Commencer</a></li>
               <li data-etape="analyse"><span class="dash-demarrer__num">2</span><div><strong>Analysez une offre</strong><span>Repérez ce que le recruteur attend.</span></div><a href="/analyse-offre.html">Commencer</a></li>
               <li data-etape="suivi"><span class="dash-demarrer__num">3</span><div><strong>Suivez votre candidature</strong><span>Notez où vous avez postulé et planifiez la relance.</span></div><a href="/dashboard/suivi-candidatures.html">Commencer</a></li>
             </ol>
@@ -111,7 +111,7 @@
               <span class="outil__ico"><span data-icone="document" data-taille="24"></span></span>
               <span class="outil__titre">Mon CV</span>
               <span class="outil__texte">Un CV moderne, prêt à télécharger en PDF.</span>
-              <span class="outil__go">Créer →</span>
+              <span class="outil__go">Générer mon CV →</span>
             </a>
             <a href="/cv-generator.html?type=lm" class="outil outil--bleu">
               <span class="outil__ico"><span data-icone="enveloppeFermee" data-taille="24"></span></span>
@@ -265,7 +265,7 @@
             const ok = faits[li.dataset.etape];
             li.classList.toggle("parcours__etape--fait", !!ok);
             const lien = li.querySelector("a");
-            if (ok) { n++; lien.textContent = "Refaire"; } else { lien.textContent = "Commencer"; }
+            if (ok) { n++; lien.textContent = "Modifier"; } else { lien.textContent = "Commencer"; }
           });
           const av = $("parcours-avance"); if (av) av.textContent = `${n}/4`;
         };
@@ -287,7 +287,7 @@
                   const [lib, cl] = etats[c.etat] || ["", "att"];
                   return `<a class="dash-ligne" href="/cv-generator.html"><div><strong>${esc(c.nom)}</strong><span>${dateFr(c.date)}</span></div><em class="pastille pastille--${cl}">${lib}</em></a>`;
                 }).join("")
-              : vide("Vous n'avez pas encore créé de document.", "/cv-generator.html", "Créer mon premier CV →");
+              : vide("Vous n'avez pas encore créé de document.", "/cv-generator.html", "Générer mon premier CV →");
           } catch {
             $("stat-docs").textContent = "—";
             $("liste-docs").innerHTML = '<div class="dash-vide">Impossible de charger vos documents pour le moment.</div>';
@@ -364,7 +364,7 @@
           zone.querySelectorAll("li[data-etape]").forEach((li) => {
             const ok = !!etat[li.dataset.etape]; if (ok) fait++;
             li.classList.toggle("dash-demarrer__fait", ok);
-            li.querySelector("a").textContent = ok ? "Refaire" : "Commencer";
+            li.querySelector("a").textContent = ok ? "Modifier" : "Commencer";
           });
           if (ferme || fait === 3) return;
           zone.classList.remove("hidden");
@@ -374,7 +374,7 @@
         const items = [
           { ok: !!session.photo_url, lib: "Ajouter une photo de profil", lien: "/dashboard/profil.html" },
           { ok: sur.emailVerifie !== false, lib: "Confirmer votre adresse e-mail", lien: "/dashboard/profil.html" },
-          { ok: faits.cv, lib: "Créer votre CV", lien: "/cv-generator.html" },
+          { ok: faits.cv, lib: "Préparer votre CV", lien: "/cv-generator.html" },
           { ok: faits.lm, lib: "Rédiger une lettre de motivation", lien: "/cv-generator.html?type=lm" },
           { ok: faits.analyse, lib: "Analyser une offre d'emploi", lien: "/analyse-offre.html" },
           { ok: sur.suivis.length > 0, lib: "Suivre une première candidature", lien: "/dashboard/suivi-candidatures.html" },

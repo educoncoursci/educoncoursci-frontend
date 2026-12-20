@@ -343,7 +343,7 @@ const zone = document.getElementById("hero-actions");
 if (!zone) return;
 
 if (user) {
-zone.innerHTML = `<a href="/cv-generator.html" class="btn btn--primaire btn--lg">Créer mon CV →</a> <a href="/dashboard/index.html" class="btn btn--outline-blanc btn--lg">Mon tableau de bord</a> <a href="/analyse-offre.html" class="btn btn--outline-blanc btn--lg">Analyser une offre (gratuit)</a>`;
+zone.innerHTML = `<a href="/cv-generator.html" class="btn btn--primaire btn--lg">Générer mon CV →</a> <a href="/dashboard/index.html" class="btn btn--outline-blanc btn--lg">Mon tableau de bord</a> <a href="/analyse-offre.html" class="btn btn--outline-blanc btn--lg">Analyser une offre (gratuit)</a>`;
 } else {
 zone.innerHTML = `<a href="/auth/register.html" class="btn btn--primaire btn--lg">Créer mon compte gratuit</a> <a href="#section-services" class="btn btn--outline-blanc btn--lg">Découvrir les services</a> <a href="/auth/login.html" class="pi-hero-connexion">Déjà inscrit ? Se connecter</a>`;
 }

@@ -37,7 +37,7 @@
 
   // Page où se commande chaque catégorie (adresses déjà existantes du site)
   const ACTIONS = {
-    "cv": ["/cv-generator.html", "Créer mon CV"],
+    "cv": ["/cv-generator.html", "Générer mon CV"],
     "lettres": ["/cv-generator.html", "Rédiger ma lettre"],
     "packs": ["/packs.html", "Voir les packs"],
     "entretiens": ["/documents-redaction.html", "Me préparer"],
