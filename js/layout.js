@@ -321,3 +321,8 @@ const FOOTER_MEMBRE_HTML = `<footer class="footer footer--membre">
     });
   } catch (e) { /* facultatif */ }
 })();
+
+// Bouton « retour » : voir /js/retour.js (chargé ici pour toutes les pages qui utilisent layout.js)
+(function () {
+  try { var sc = document.createElement("script"); sc.src = "/js/retour.js"; document.head.appendChild(sc); } catch (e) { /* facultatif */ }
+})();

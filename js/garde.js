@@ -32,6 +32,7 @@
   var PAGES_LIBRES = [
     "/", "/index.html",
     "/connexion-requise.html",
+    "/emploi.html",
     "/conditions.html", "/confidentialite.html", "/supprimer-compte.html",
     "/a-propos.html", "/comment-ca-marche.html", "/guide.html",
     "/conseils.html", "/cv-cote-d-ivoire.html", "/lettre-de-motivation.html", "/entretien-embauche.html",

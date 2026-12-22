@@ -295,7 +295,7 @@
           <option value="ancien">Plus anciennes</option>
           <option value="pertinence">Pertinence</option>
         </select>
-        <button onclick="chargerOffres()" class="btn btn--primaire btn--sm">Filtrer</button>
+        <button onclick="chargerOffres()" data-garde-ok class="btn btn--primaire btn--sm">Filtrer</button>
       </div>
 
       <div id="bloc-alertes" class="hidden" style="background:var(--blanc);border-radius:12px;padding:16px;box-shadow:var(--ombre-sm);margin-bottom:20px;">
@@ -321,7 +321,7 @@
       </div>
 
       <div style="text-align:center; margin-top:24px;">
-        <button id="btn-charger-plus" onclick="chargerPlusOffres()" class="btn btn--outline-vert hidden">
+        <button id="btn-charger-plus" data-garde-ok onclick="chargerPlusOffres()" class="btn btn--outline-vert hidden">
           Charger plus d'offres
         </button>
       </div>
@@ -403,9 +403,9 @@
     </main>
 
     <!-- Modal détail offre -->
-    <div id="modal-detail" class="modal-overlay hidden" onclick="if(event.target===this) fermerModal()">
+    <div id="modal-detail" class="modal-overlay hidden" data-garde-ok onclick="if(event.target===this) fermerModal()">
       <div class="modal-boite">
-        <button class="modal-fermer" onclick="fermerModal()">✕</button>
+        <button class="modal-fermer" data-garde-ok onclick="fermerModal()">✕</button>
         <div id="modal-contenu"></div>
       </div>
     </div>
@@ -434,6 +434,11 @@
         if (q && champQ) champQ.value = q.slice(0, 100);
       });
       document.addEventListener("DOMContentLoaded", chargerOffres);
+      // Lien direct vers une offre : /emploi.html?id=123 ouvre directement son détail (lien partageable).
+      document.addEventListener("DOMContentLoaded", () => {
+        const idOffre = new URLSearchParams(window.location.search).get("id");
+        if (idOffre && /^[0-9]{1,9}$/.test(idOffre)) setTimeout(() => voirDetail(Number(idOffre)), 300);
+      });
 
       function construireCarteOffre(o) {
         // Source affichée clairement sur chaque carte (point 9/10 du
@@ -443,7 +448,7 @@
         const source = o.source_nom || "ProInsertion CI";
         const estNouvelle = o.nouvelle === true || o.nouvelle === "t";
         return `
-            <div class="card-emploi" onclick="voirDetail(${o.id})">
+            <div class="card-emploi" data-garde-ok onclick="voirDetail(${o.id})">
               ${o.image_url
                 ? `<img src="${echapperHtml(urlSure(o.image_url))}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:10px;" onerror="this.style.display='none'">`
                 : `<div style="width:100%;height:70px;display:flex;align-items:center;justify-content:center;background:var(--gris-clair);border-radius:10px;margin-bottom:10px;font-size:1.6rem;">💼</div>`
@@ -652,10 +657,19 @@
                 </button>
               `}
             </div>
+            <button type="button" data-garde-ok onclick="partagerOffre(${o.id})" class="btn btn--outline-vert btn--full" style="margin-top:10px;">Partager cette offre sur WhatsApp</button>
           `;
         } catch (err) {
           contenu.innerHTML = `<div style="color:#dc2626; text-align:center; padding:40px;">Impossible de charger cette offre.</div>`;
         }
+      }
+
+      function partagerOffre(id) {
+        const o = offreCourante;
+        if (!o || o.id !== id) return;
+        const texte = "Offre d'emploi : " + o.titre + " — " + o.entreprise + (o.ville ? " (" + o.ville + ")" : "") +
+          ". C'est une opportunité partagée, je ne suis pas le recruteur. Vérifiez que votre CV est adapté à l'offre avant de postuler.";
+        window.partagerWhatsApp(texte, window.location.origin + "/emploi.html?id=" + id);
       }
 
       async function postulerOffre(id) {
