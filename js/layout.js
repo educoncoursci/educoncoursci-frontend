@@ -324,5 +324,5 @@ const FOOTER_MEMBRE_HTML = `<footer class="footer footer--membre">
 
 // Bouton « retour » : voir /js/retour.js (chargé ici pour toutes les pages qui utilisent layout.js)
 (function () {
-  try { var sc = document.createElement("script"); sc.src = "/js/retour.js"; document.head.appendChild(sc); } catch (e) { /* facultatif */ }
+  try { var sc = document.createElement("script"); sc.src = "/js/retour.js?v=2"; document.head.appendChild(sc); } catch (e) { /* facultatif */ }
 })();
