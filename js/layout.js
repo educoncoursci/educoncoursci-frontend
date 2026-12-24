@@ -99,6 +99,23 @@ const EDUCONCOURSCI_HEADER_HTML = `<nav class="navbar" id="navbar">
       <div class="navbar__mobile navbar__mobile--visiteur" id="menu-mobile">
         <p class="navbar__mobile-titre">Bienvenue sur ProInsertion&nbsp;CI</p>
         <p class="navbar__mobile-texte">Connectez-vous ou créez votre compte gratuit pour accéder à tous les services.</p>
+        <a href="/cv-generator.html" class="navbar__link">CV & Lettre de motivation</a>
+        <a href="/packs.html" class="navbar__link">Packs</a>
+        <a href="/documents-redaction.html" class="navbar__link">Courriers et documents</a>
+        <a href="/documents-pro.html" class="navbar__link">Documents Professionnels</a>
+        <a href="/documents-admin.html" class="navbar__link">Documents Administratifs</a>
+        <a href="/emploi.html" class="navbar__link">Offres d'emploi</a>
+        <a href="/emploi.html?opportunite=stage" class="navbar__link">Offres de stage</a>
+        <a href="/analyse-offre.html" class="navbar__link">Analyser une offre</a>
+        <a href="/simulation-entretien.html" class="navbar__link">Simulation d'entretien</a>
+        <a href="/concours.html" class="navbar__link">Concours</a>
+        <a href="/assistant-concours.html" class="navbar__link">Assistant Concours</a>
+        <a href="/communaute.html" class="navbar__link">Communauté</a>
+        <a href="/marketplace.html" class="navbar__link">Marketplace</a>
+        <a href="/demarches.html" class="navbar__link">Démarches</a>
+        <a href="/assistance-sociale.html" class="navbar__link">Assistance Sociale</a>
+        <a href="/premium.html" class="navbar__link">Premium</a>
+        <hr style="border:none;border-top:1px solid var(--gris-bordure);margin:8px 0;" />
         <div id="navbar-mobile-actions">
           <a href="/auth/login.html" class="btn btn--outline-vert btn--sm w-full">Connexion</a>
           <a href="/auth/register.html" class="btn btn--primaire btn--sm w-full mt-1">Inscription gratuite</a>
@@ -203,13 +220,18 @@ function construireHeaderMembre() {
     ["/concours.html", "Concours", "institution"],
   ];
   const plus = [
+    ["/emploi.html?opportunite=stage", "Offres de stage", "graphique"],
     ["/analyse-offre.html", "Analyser une offre", "loupe"],
     ["/simulation-entretien.html", "Simulation d'entretien", "aide"],
     ["/documents-redaction.html", "Courriers et documents", "document"],
+    ["/documents-pro.html", "Documents professionnels", "portefeuille"],
+    ["/documents-admin.html", "Documents administratifs", "document"],
     ["/packs.html", "Packs", "fusee"],
     ["/assistance-sociale.html", "Assistance sociale", "aide"],
+    ["/assistant-concours.html", "Assistant Concours", "etoile"],
     ["/communaute.html", "Communauté", "utilisateurs"],
     ["/marketplace.html", "Marketplace", "panier"],
+    ["/demarches.html", "Démarches", "document"],
     ["/premium.html", "Abonnement Premium", "etoile"],
   ];
   return `<nav class="navbar navbar--membre" id="navbar">
