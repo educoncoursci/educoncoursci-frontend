@@ -220,7 +220,6 @@ function construireHeaderMembre() {
     ["/concours.html", "Concours", "institution"],
   ];
   const plus = [
-    ["/emploi.html?opportunite=stage", "Offres de stage", "graphique"],
     ["/analyse-offre.html", "Analyser une offre", "loupe"],
     ["/simulation-entretien.html", "Simulation d'entretien", "aide"],
     ["/documents-redaction.html", "Courriers et documents", "document"],
