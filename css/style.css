@@ -939,7 +939,7 @@ p {
 
 /* Menu « Plus » de l'espace membre : plusieurs services, donc deux colonnes et défilement
    si l'écran est petit (rien n'est coupé en bas). */
-.navbar--membre .navbar__groupe.ouvert .navbar__sous-menu {
+.navbar--membre .navbar__groupe:not(.navbar__groupe--compte).ouvert .navbar__sous-menu {
   display: grid;
   left: auto;
   right: 0;
@@ -954,5 +954,5 @@ p {
   -webkit-overflow-scrolling: touch;
 }
 @media (max-width: 1100px) {
-  .navbar--membre .navbar__groupe.ouvert .navbar__sous-menu { grid-template-columns: 1fr; width: 280px; }
+  .navbar--membre .navbar__groupe:not(.navbar__groupe--compte).ouvert .navbar__sous-menu { grid-template-columns: 1fr; width: 280px; }
 }
