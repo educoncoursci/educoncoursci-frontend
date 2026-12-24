@@ -222,10 +222,7 @@ function construireHeaderMembre() {
   const plus = [
     ["/analyse-offre.html", "Analyser une offre", "loupe"],
     ["/simulation-entretien.html", "Simulation d'entretien", "aide"],
-    ["/documents-redaction.html", "Courriers et documents", "document"],
-    ["/documents-pro.html", "Documents professionnels", "portefeuille"],
-    ["/documents-admin.html", "Documents administratifs", "document"],
-    ["/packs.html", "Packs", "fusee"],
+    ["/documents.html", "Documents et packs", "document"],
     ["/assistance-sociale.html", "Assistance sociale", "aide"],
     ["/assistant-concours.html", "Assistant Concours", "etoile"],
     ["/communaute.html", "Communauté", "utilisateurs"],

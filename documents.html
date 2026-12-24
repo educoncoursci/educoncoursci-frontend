@@ -1,0 +1,74 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <script src="/js/garde.js"></script>
+    <meta charset="UTF-8" />
+    <link rel="canonical" href="https://proinsertionci.org/documents.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ProInsertion CI" />
+    <meta property="og:title" content="Documents — ProInsertion CI" />
+    <meta property="og:description" content="Courriers, documents professionnels, documents administratifs et packs : tous les documents au même endroit." />
+    <meta property="og:image" content="https://proinsertionci.org/assets/og-image.jpg" />
+    <meta property="og:url" content="https://proinsertionci.org/documents.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Documents — ProInsertion CI" />
+    <meta name="twitter:description" content="Courriers, documents professionnels, documents administratifs et packs : tous les documents au même endroit." />
+    <meta name="twitter:image" content="https://proinsertionci.org/assets/og-image.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents — ProInsertion CI</title>
+    <meta name="description" content="Courriers, documents professionnels, documents administratifs et packs : tous les documents au même endroit." />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/recherche.css" />
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1A6B3C" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+      <link rel="stylesheet" href="/css/ui-pro.css" />
+      <link rel="stylesheet" href="/css/espaces-services.css" />
+  </head>
+  <body class="svc-page">
+    <div id="site-header"></div>
+
+    <div class="svc-hero" style="--h1:#0a2e18; --h2:#14532d">
+      <div class="container">
+        <div class="svc-hero__icone"><span data-icone="document" data-taille="26"></span></div>
+        <div>
+          <h1>Documents</h1>
+          <p>Tous vos documents et packs au même endroit. Choisissez une catégorie.</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="svc svc-main">
+      <div class="doc-grille">
+        <a href="/documents-redaction.html" class="doc-carte"><span class="doc-carte__ic"><span data-icone="document" data-taille="26"></span></span><span class="doc-carte__tx"><strong>Courriers et documents</strong><small>Lettres de relance, de recommandation, de démission, demandes de congé, rapport de stage, projet professionnel, discours, biographie.</small></span><span class="doc-carte__fl" aria-hidden="true">›</span></a>
+        <a href="/documents-pro.html" class="doc-carte"><span class="doc-carte__ic"><span data-icone="portefeuille" data-taille="26"></span></span><span class="doc-carte__tx"><strong>Documents professionnels</strong><small>Business plan, devis, facture, rapport, contrat, présentation.</small></span><span class="doc-carte__fl" aria-hidden="true">›</span></a>
+        <a href="/documents-admin.html" class="doc-carte"><span class="doc-carte__ic"><span data-icone="document" data-taille="26"></span></span><span class="doc-carte__tx"><strong>Documents administratifs</strong><small>Demandes, attestations, courriers, comptes rendus, procès-verbaux.</small></span><span class="doc-carte__fl" aria-hidden="true">›</span></a>
+        <a href="/packs.html" class="doc-carte"><span class="doc-carte__ic"><span data-icone="mallette" data-taille="26"></span></span><span class="doc-carte__tx"><strong>Packs</strong><small>Un CV et une lettre de motivation assortis, à prix réduit.</small></span><span class="doc-carte__fl" aria-hidden="true">›</span></a>
+      </div>
+    </main>
+
+    <style>
+      .doc-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .doc-carte { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #dfe7e2; border-top: 3px solid #14532d; border-radius: 14px; padding: 20px; color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgba(16,40,28,.05), 0 2px 8px rgba(16,40,28,.04); transition: transform .15s, box-shadow .15s; }
+      .doc-carte:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16,40,28,.12); }
+      .doc-carte__ic { flex: 0 0 52px; height: 52px; border-radius: 14px; background: #e8f5ec; color: #14532d; display: flex; align-items: center; justify-content: center; }
+      .doc-carte__tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      .doc-carte__tx strong { font-size: 1.05rem; color: #0a3d26; }
+      .doc-carte__tx small { font-size: .86rem; color: #4b5563; line-height: 1.4; }
+      .doc-carte__fl { font-size: 1.8rem; color: #14532d; }
+      @media (max-width: 640px) { .doc-grille { grid-template-columns: 1fr; } }
+    </style>
+    <script src="/js/layout.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/recherche.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
